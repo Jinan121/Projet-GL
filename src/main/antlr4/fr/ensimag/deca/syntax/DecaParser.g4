@@ -86,6 +86,7 @@ list_decl_var[ListDeclVar l, AbstractIdentifier t]
 
 decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
 @init   {
+    $tree = new AbstractDeclVar();
         }
     : i=ident {
         }
@@ -148,10 +149,13 @@ if_then_else returns[IfThenElse tree]
 
 list_expr returns[ListExpr tree]
 @init   {
+        $tree = new ListExpr();
         }
     : (e1=expr {
+        $tree.add($e1.tree);
         }
        (COMMA e2=expr {
+        $tree.add($e2.tree);
         }
        )* )?
     ;
@@ -172,9 +176,12 @@ assign_expr returns[AbstractExpr tree]
         EQUALS e2=assign_expr {
             assert($e.tree != null);
             assert($e2.tree != null);
+            $tree = new Assign((AbstractLValue)$e.tree, $e2.tree);
+            setLocation($tree, $e.start);
         }
       | /* epsilon */ {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
       )
     ;
@@ -243,50 +250,69 @@ inequality_expr returns[AbstractExpr tree]
 sum_expr returns[AbstractExpr tree]
     : e=mult_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=sum_expr PLUS e2=mult_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree = new Plus($e1.tree, $e2.tree);
+            setLocation($tree, $e1.start);
         }
     | e1=sum_expr MINUS e2=mult_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree = new Minus($e1.tree, $e2.tree);
+            setLocation($tree, $e1.start);
         }
     ;
 
 mult_expr returns[AbstractExpr tree]
     : e=unary_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=mult_expr TIMES e2=unary_expr {
             assert($e1.tree != null);                                         
             assert($e2.tree != null);
+            $tree = new Multiply($e1.tree, $e2.tree);
+            setLocation($tree, $e1.start);
         }
     | e1=mult_expr SLASH e2=unary_expr {
             assert($e1.tree != null);                                         
             assert($e2.tree != null);
+            $tree = new Divide($e1.tree, $e2.tree);
+            setLocation($tree, $e1.start);
         }
     | e1=mult_expr PERCENT e2=unary_expr {
             assert($e1.tree != null);                                                                          
             assert($e2.tree != null);
+            $tree = new Modulo($e1.tree, $e2.tree);
+            setLocation($tree, $e1.start);
         }
     ;
 
 unary_expr returns[AbstractExpr tree]
     : op=MINUS e=unary_expr {
             assert($e.tree != null);
+            $tree = new UnaryMinus($e.tree);
+            setLocation($tree, $op);
+
         }
     | op=EXCLAM e=unary_expr {
             assert($e.tree != null);
+            $tree = new Not($e.tree);
+            setLocation($tree, $op);
         }
     | select_expr {
             assert($select_expr.tree != null);
+            $tree = $select_expr.tree;
         }
     ;
 
 select_expr returns[AbstractExpr tree]
     : e=primary_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=select_expr DOT i=ident {
             assert($e1.tree != null);
@@ -336,24 +362,33 @@ type returns[AbstractIdentifier tree]
     ;
 
 literal returns[AbstractExpr tree]
-    : INT {
-        }
-    | fd=FLOAT {
-        }
-    | STRING {
-        }
+    : i=INT {
+        $tree = new IntLiteral(Integer.parseInt($i.getText()));
+        setLocation($tree, $i);
+    }
+    | f=FLOAT {
+        $tree = new FloatLiteral(Float.parseFloat($f.getText()));
+        setLocation($tree, $f);
+    }
+    | s=STRING {
+        $tree = new StringLiteral($s.getText());
+        setLocation($tree, $s);
+    }
     | TRUE {
-        }
+        $tree = new BooleanLiteral(true);
+    }
     | FALSE {
-        }
-    | THIS {
-        }
+        $tree = new BooleanLiteral(false);
+    }
     | NULL {
-        }
-    ;
+        $tree = new NullLiteral();
+    }
+;
 
 ident returns[AbstractIdentifier tree]
     : IDENT {
+        $tree = new Identifier($IDENT.getText());
+        setLocation($tree, $IDENT);
         }
     ;
 
