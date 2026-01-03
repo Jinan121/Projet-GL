@@ -11,49 +11,85 @@ options {
 @members {
 }
 
-// Deca lexer rules.
 
+// Identificateurs
+fragment LETTRE: 'a' .. 'z' | 'A' .. 'Z';
+fragment DIGIT: '0' | POSITIVE_DIGIT;
+IDENT: ('LETTRE' | '$' | '_') ('LETTRE' | '$' | '_' | DIGIT)* {getText(); };
+
+// Sympboles spéciaux
 PLUS: '+';
 MINUS: '-';
 TIMES: '*';
-DIV: '/';
-VIRGULE: ',';
-POINT: '.';
-SET: '=';
-EQUALS: '==':
-NOT_EQUALS: '!=';
-BIGGER_OR_EQUALS: '>=';
-SMALLER_OR_EQUALS: '<=';
-SMALLER: '<';
-BIGGER: '>';
+SLASH: '/';
+PERCENT: '%';
+EXCLAM: '!';
+COMMA: ',';
+DOT: '.';
+SEMI: ';';
+EQUALS: '=';
+EQEQ: '==';
+NEQ: '!=';
+GEQ: '>=';
+LEQ: '<=';
+GT: '>';
+LT: '<';
 OR: '||';
 AND: '&&';
-
-
-
 OPARENT: '(';
 CPARENT: ')';
+OBRACE: '{';
+CBRACE: '}';
 
-
-INDENT: ('LETTRE' | '$' | '_') ('LETTRE' | '$' | '_' | DIGIT)*
-SIGN: PLUS | MINUS | '';
-EXP: ('E' | 'e') SIGN NUM;
-DEC: NUM POINT NUM;
-FLOATDEC: (DEC | (DEC EXP)) ('F' | 'f' | '')
-
-DIGITHEX: DIGIT | ('a' .. 'f') | ('A' .. 'F');
-NUMHEX: DIGITHEX+;
-
-
-// All number
-DIGIT: '0' | POSITIVE_DIGIT;
-POSITIVE_DIGIT: '1' .. '9';
+// Littéraux entiers
+fragment POSITIVE_DIGIT: '1' .. '9';
 INT: '0' | POSITIVE_DIGIT DIGIT*;
-NUM: DIGIT+
 
+// Littéraux flottants
+fragment NUM: DIGIT+;
+fragment SIGN: (PLUS | MINUS)?;
+fragment EXP: ('E' | 'e') SIGN NUM;
+fragment DEC: NUM DOT NUM;
+fragment FLOATDEC: (DEC | (DEC EXP)) ('F' | 'f')?;
+fragment DIGITHEX: DIGIT | ('a' .. 'f') | ('A' .. 'F');
+fragment NUMHEX: DIGITHEX+;
+fragment FLOATHEX: ('0x' | '0X') NUMHEX '.' NUMHEX ('P' | 'p') SIGN NUM ('F' | 'f')?;
+FLOAT: FLOATDEC | FLOATHEX;
 
-//All lettre
-MINUSCULE_LETTRE: 'a' .. 'z';
-MAJUSCULE_LETTRE: 'A' .. 'Z';
-LETTRE: MINUSCULE_LETTRE | MAJUSCULE_LETTRE;
+// Chaînes de caractères
+fragment STRING_CAR: ~ ('"' | '\\');
+STRING: '"' (STRING_CAR | '\\"' | '\\\\')* '"';
+MULTI_LINE_STRING: '"' (STRING_CAR | EOL | '\\"' | '\\\\')* '"';
+fragment EOL: '\r'? '\n';
+
+// Inclusion de fichier
+fragment FILENAME: (LETTRE | DIGIT | DOT | MINUS | '_');
+INCLUDE: '#include' SPACE* '"' FILENAME '"';
+
+// Commentaires
+COMMENT : '/*' .*? '*/' | '//' .*? EOL { skip(); } ;
+fragment SPACE: ' ';
+
+// Mots de code
+PRINT: 'print';
+PRINTLN: 'println';
+PRINTX: 'printx';
+PRINTLNX: 'printlnx';
+WHILE: 'while';
+RETURN: 'return';
+IF: 'if';
+ELSE: 'else';
+ELSEIF: 'elseif';
+INSTANCEOF: 'instanceof';
+READINT: 'readInt';
+READFLOAT: 'readFloat';
+NEW: 'new';
+TRUE: 'true';
+FALSE: 'false';
+NULL: 'null';
+THIS: 'this';
+CLASS: 'class';
+EXTENDS: 'extends';
+PROTECTED: 'protected';
+ASM: 'asm';
 
