@@ -1,0 +1,16 @@
+// Description:
+//    Affectation et typage test US1 
+//
+// Resultats:
+//    Ligne 15: Affectation de types compatibles.
+// 
+// Historique:
+//    cree le 05/01/2026
+
+{
+   int a;
+   int b;
+
+   // Doit passer.
+   a = b;
+}
