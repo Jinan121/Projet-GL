@@ -1,0 +1,20 @@
+// Description:
+//    Affectation et typage test US1 
+//
+// Resultats:
+//    Ligne 15: Affectation plusieurs variables.
+// 
+// Historique:
+//    cree le 05/01/2026
+
+{
+    // Doit passer.
+   int a , c;
+   a=6;
+   c=7;
+   float b=0.7 ,d=8.0 ;
+
+   boolean x=true , y=false ;
+
+
+}

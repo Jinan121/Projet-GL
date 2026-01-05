@@ -1,0 +1,16 @@
+// Description:
+//    Affectation et typage test US1 
+//
+// Resultats:
+//    Ligne 15: mauvaise affectation 1 .
+// 
+// Historique:
+//    cree le 05/01/2026
+
+{
+   int a;
+   
+
+   // Doit etre refuse.
+   a=9.8596;
+}

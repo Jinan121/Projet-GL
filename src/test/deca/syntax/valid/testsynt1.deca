@@ -1,4 +1,4 @@
-//test du lexer pour le la US STORY 1 concernant les declaration de variables 1
+//test du lexer pour le la US 1 concernant les declaration de variables 1
 {
 int x ;
 int x , y , z ;

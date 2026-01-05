@@ -1,0 +1,17 @@
+// Description:
+//    println
+//
+// Resultats:
+//    Ligne 12 -- 15: Affichage chaine de caracteres.
+// 
+// Historique:
+//    cree le 05/01/2026
+
+{
+
+println("Hello world ");
+println("Hello \" world ");
+println("Hello \\ world \\ here I cooome");
+println("Hello // world // here I cooome");
+
+}

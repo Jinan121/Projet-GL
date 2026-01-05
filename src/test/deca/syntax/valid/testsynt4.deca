@@ -1,0 +1,17 @@
+// Description:
+//    typage test US1 
+//
+// Resultats:
+//    Ligne 13--15: declaration et afffectation float.
+// 
+// Historique:
+//    cree le 05/01/2026
+
+{
+
+    // Doit passer.
+   boolean a = true ;
+   boolean b;
+   b=false;
+
+}

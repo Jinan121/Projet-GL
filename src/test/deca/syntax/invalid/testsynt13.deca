@@ -1,0 +1,14 @@
+//test syntax pour la US2 initialisation 
+//test_lex doit marcher
+//5 n est pas ici une LVALUE
+//erreur au niveau de ligne 12
+//erreur InvalidLValue
+
+
+
+{
+boolean x;
+
+false = x;
+
+}
