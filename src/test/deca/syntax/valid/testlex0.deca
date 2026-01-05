@@ -1,0 +1,42 @@
+//doit retourner NUM
+int r=969538867;
+
+//ce test sert a voir si le lexer reconnait bien tous les nombres 
+
+int x=62888e7 ; 
+
+//les nombres hexadecimaux 
+//doit reconnaitre un hexadecimale donc NUMHEX
+
+int z = 653333333AAABBBBCC;
+int m= 65555299999AAAaaaBd;
+
+//les decimaux 
+//doit reconnaitre float
+
+float r=009999.627777  ;
+float r= 0.9996  ;
+float r= 8999999.96668745;
+
+//les decimaux hexadecimale
+//doit etre reconnu comme float toujours 
+
+float k=0x6666322355AAaaFFfff;
+float k=0x0099899876982;
+float k = 0x98768AAAabbbf.95536AAddP+53265F;
+float k = 0X98768AAAabbbF.95536AAddp+53265f;
+float k = 0x98768AAAabbbf.95536AAddP53265F;
+//les float avec les exposant 
+//doit reconnaitre float 
+
+float r=0009986.3526e123;
+float r=95556E255;
+float r = 
+
+
+//les operations 
+float x= 6999969 + 58696 * 590608 - 62598/9868798;
+
+
+
+

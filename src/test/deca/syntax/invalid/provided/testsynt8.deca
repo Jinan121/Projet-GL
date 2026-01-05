@@ -1,0 +1,6 @@
+//test syntax pour la US1 declaration de variable 
+//test_lex doit marcher
+//oublie de la virgule declaration de plusieurs variables
+{
+int x , y z ;
+}

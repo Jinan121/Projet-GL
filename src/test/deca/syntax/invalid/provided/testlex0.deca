@@ -1,0 +1,4 @@
+// test lexer chaine non terminee oublie de " a la fin du string
+//doit declencher une erreur au niveau du lexer
+
+"oh chaine non terminee

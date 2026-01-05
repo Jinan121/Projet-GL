@@ -1,0 +1,14 @@
+//test de commentaire non correctes
+//doit declencher une erreur quand on y appelle   test_lex
+
+/oups ceci n est pas un commentaire il manque evidemment un /
+
+/*ceci non plus n est pas un commentaire il faut le terminer 
+
+
+et si un commentaire mettait le // non pas au debut mais AbstractDecaParser
+
+meme chose mais avec /*  blablabla */
+
+
+

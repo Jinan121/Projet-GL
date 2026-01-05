@@ -1,0 +1,6 @@
+//test syntax pour la US2 initialisation 
+//test_lex doit marcher
+//oublie de la valeur pour l initialisation
+{
+float x= ;
+}

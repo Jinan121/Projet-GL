@@ -1,0 +1,7 @@
+//ce test sert a savoir si le lexer reconnait bien les chaines de 
+//ainsi que les commentaire 
+
+/*voici mon premier commentaire va t il le sauter ou pas */
+
+/*un petit commentaire bien simple et adorable */
+/*pourra tu reconnaitre ces ***** que j ai mis dans mon commentaire ////****/

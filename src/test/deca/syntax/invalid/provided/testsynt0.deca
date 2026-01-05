@@ -1,0 +1,4 @@
+//un programme ou on ne retrouve pas de {} declenche une erreur au niveau de test_synt et non test_lex
+//Et voila je commence mon code comme si rien n etait 
+
+print("le code marche t il ?");

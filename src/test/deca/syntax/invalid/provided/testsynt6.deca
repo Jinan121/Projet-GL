@@ -1,0 +1,6 @@
+//test syntax pour la US1 declaration de variable 
+//test_lex doit marcher
+//erreur sur le nom de l ecriture de la variable 2
+{
+int  "x ;
+}

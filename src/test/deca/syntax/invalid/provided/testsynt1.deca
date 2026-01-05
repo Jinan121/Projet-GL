@@ -1,0 +1,8 @@
+//test hello world 
+//test_synt doit declencher une erreur
+//mais test_lex doit marcher
+//OUBLIE DE SEMI (;)
+
+{
+    println("Hello, world!")
+}

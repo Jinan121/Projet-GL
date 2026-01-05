@@ -1,0 +1,5 @@
+//ce test cherche a verifier que le leer reconnait les bonnes chaines de caractere et le String
+println("Hello world ");
+println("Hello \" world ");
+println("Hello \\ world \\ here I cooome");
+println("Hello // world // here I cooome");
