@@ -1,5 +1,5 @@
 //test du lexer pour le la US STORY 1 concernant les declaration de variables 1
-
+{
 int x ;
 int x , y , z ;
 int x, t , y , s , j , l ;
@@ -19,3 +19,4 @@ string x ;
 string  y , z ;
 string  t , y , s , j . l ;
 string  tmng , yiughu , sjgfyt , jhjgfty , uiuul ;
+}
