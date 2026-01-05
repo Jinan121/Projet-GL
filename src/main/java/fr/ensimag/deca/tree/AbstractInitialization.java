@@ -22,7 +22,7 @@ public abstract class AbstractInitialization extends Tree {
      * @param currentClass 
      *          corresponds to the "class" attribute (null in the main bloc).
      */
-    protected abstract void verifyInitialization(DecacCompiler compiler,
+    protected abstract void verifyInitialization3(DecacCompiler compiler,
             Type t, EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError;
 
