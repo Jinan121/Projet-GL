@@ -1,0 +1,15 @@
+// Description:
+//    typage test US1 
+//
+// Resultats:
+//    Ligne 13: declaration de variable avec void.
+// 
+// Historique:
+//    cree le 05/01/2026
+
+{
+
+    // Doit etre refuse.
+   void a;
+
+}

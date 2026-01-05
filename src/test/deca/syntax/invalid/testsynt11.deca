@@ -1,0 +1,9 @@
+//test syntax pour la US2 initialisation 
+//test_lex doit marcher
+//erreur InvalidLValue
+
+
+
+{
+float x= ;
+}
