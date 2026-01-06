@@ -1,17 +1,18 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.ExpDefinition;
-import fr.ensimag.deca.tools.IndentPrintStream;
-// C'est moi qui est ajoute la ligne suivante
-import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.context.VariableDefinition;//
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
+import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable.Symbol;
 
 /**
  * @author gl18
@@ -37,7 +38,7 @@ public class DeclVar extends AbstractDeclVar {
     protected void verifyDeclVar3(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-                Type typeReturn = this.type.verifyType(compiler);
+                Type typeReturn = this.type.verifyType3(compiler);
                 //Ajouter la condition typereturn != void
                 if (typeReturn.isVoid()){
                     throw new ContextualError("La variable " + varName.getName() + " ne peut pas être de type void", this.getLocation());
