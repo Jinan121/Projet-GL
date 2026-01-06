@@ -2,5 +2,5 @@
 //test_lex doit marcher
 //oublie de du nom de la variable 
 {
-int  ;
+int  7;
 }

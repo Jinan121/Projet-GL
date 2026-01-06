@@ -7,12 +7,12 @@ float  tmng , yiughu , sjgfyt , jhjgfty , uiuul ;
 
 float x ;
 float  y , z ;
-float  t , y , s , j . l ;
+float  t , y , s , j , l ;
 float  tmng , yiughu , sjgfyt , jhjgfty , uiuul ;
 
 
 string x ;
 string  y , z ;
-string  t , y , s , j . l ;
+string  t , y , s , j , l ;
 string  tmng , yiughu , sjgfyt , jhjgfty , uiuul ;
 }

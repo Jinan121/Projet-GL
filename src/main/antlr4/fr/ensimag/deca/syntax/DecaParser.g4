@@ -26,6 +26,7 @@ options {
 @header {
     import fr.ensimag.deca.tree.*;
     import java.io.PrintStream;
+    import fr.ensimag.deca.tools.*;
 }
 
 @members {
@@ -37,9 +38,8 @@ options {
 
 prog returns[AbstractProgram tree]
     : list_classes main EOF {
-            assert($list_classes.tree != null);
             assert($main.tree != null);
-            $tree = new Program($list_classes.tree, $main.tree);
+            $tree = new Program(new ListDeclClass(), $main.tree);
             setLocation($tree, $list_classes.start);
         }
     ;
@@ -402,6 +402,8 @@ select_expr returns[AbstractExpr tree]
 primary_expr returns[AbstractExpr tree]
     : ident {
             assert($ident.tree != null);
+            $tree= $ident.tree;
+
         }
     | m=ident OPARENT args=list_expr CPARENT {
             assert($args.tree != null);
@@ -423,12 +425,15 @@ primary_expr returns[AbstractExpr tree]
         }
     | literal {
             assert($literal.tree != null);
+            $tree=$literal.tree;
         }
     ;
 
 type returns[AbstractIdentifier tree]
     : ident {
             assert($ident.tree != null);
+            $tree = $ident.tree;
+            
         }
     ;
 
@@ -452,13 +457,15 @@ literal returns[AbstractExpr tree]
         $tree = new BooleanLiteral(false);
     }
     | NULL {
-        $tree = new NullLiteral();
+        
     }
 ;
 
 ident returns[AbstractIdentifier tree]
     : IDENT {
-        $tree = new Identifier($IDENT.getText());
+        SymbolTable table = new SymbolTable();
+        SymbolTable.Symbol name = table.create($IDENT.getText());
+        $tree = new Identifier(name);
         setLocation($tree, $IDENT);
         }
     ;

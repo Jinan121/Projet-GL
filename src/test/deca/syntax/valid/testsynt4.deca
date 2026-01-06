@@ -10,8 +10,8 @@
 {
 
     // Doit passer.
-   boolean a = true ;
+   string a = "string" ;
    boolean b;
-   b=false;
+   b="string";
 
 }
