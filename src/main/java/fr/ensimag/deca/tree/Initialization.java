@@ -32,10 +32,11 @@ public class Initialization extends AbstractInitialization {
     }
 
     @Override
-    protected void verifyInitialization(DecacCompiler compiler, Type t,
+    protected void verifyInitialization3(DecacCompiler compiler, Type t,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+                throw new UnsupportedOperationException("not yet implemented");
+                //this.expression.verifyRValue(compiler, localEnv, currentClass, t);
     }
 
 

@@ -6,6 +6,9 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
+//
+import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 
 /**
  * @author gl18
@@ -25,13 +28,16 @@ public class Main extends AbstractMain {
     }
 
     @Override
-    protected void verifyMain(DecacCompiler compiler) throws ContextualError {
+    protected void verifyMain3(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify Main: start");
         // A FAIRE: Appeler méthodes "verify*" de ListDeclVarSet et ListInst.
         // Vous avez le droit de changer le profil fourni pour ces méthodes
         // (mais ce n'est à priori pas nécessaire).
+        EnvironmentExp localEnv = new EnvironmentExp(null);
+        Type voidReturn = compiler.environmentType.VOID;
+        this.declVariables.verifyListDeclVariable3(compiler,localEnv, null);
+        this.insts.verifyListInst(compiler,localEnv, null,voidReturn);
         LOG.debug("verify Main: end");
-        throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override

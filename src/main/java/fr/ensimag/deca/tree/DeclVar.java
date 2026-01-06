@@ -1,13 +1,18 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.ExpDefinition;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.VariableDefinition;//
 import fr.ensimag.deca.tools.IndentPrintStream;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
+import fr.ensimag.deca.tools.SymbolTable.Symbol;
 
 /**
  * @author gl18
@@ -30,9 +35,24 @@ public class DeclVar extends AbstractDeclVar {
     }
 
     @Override
-    protected void verifyDeclVar(DecacCompiler compiler,
+    protected void verifyDeclVar3(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
+                Type typeReturn = this.type.verifyType3(compiler);
+                //Ajouter la condition typereturn != void
+                if (typeReturn.isVoid()){
+                    throw new ContextualError("La variable " + varName.getName() + " ne peut pas être de type void", this.getLocation());
+                }
+                Symbol nameReturn = this.varName.getName();
+                this.initialization.verifyInitialization3(compiler,typeReturn,localEnv,currentClass);
+                //Ajouter la definition name -> (var,type) à localEnv 
+                ExpDefinition def = new VariableDefinition(typeReturn, this.getLocation());
+                try {
+                    localEnv.declare(nameReturn, def);
+                } catch (EnvironmentExp.DoubleDefException doubleDef) {
+                    throw new ContextualError("La variable " + nameReturn +" est déja déclarée", this.getLocation());
+                }
+                varName.setDefinition(def);
     }
 
     
