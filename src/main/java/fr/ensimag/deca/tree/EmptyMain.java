@@ -13,8 +13,8 @@ import java.io.PrintStream;
  */
 public class EmptyMain extends AbstractMain {
     @Override
-    protected void verifyMain(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+    protected void verifyMain3(DecacCompiler compiler) throws ContextualError {
+        System.out.println("rien");
     }
 
     @Override

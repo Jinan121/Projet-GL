@@ -179,7 +179,8 @@ public class Identifier extends AbstractIdentifier {
     @Override
     public Type verifyType3(DecacCompiler compiler) throws ContextualError {
         EnvironmentType enviTypes = compiler.environmentType;
-        TypeDefinition typeDef = enviTypes.defOfType(name);
+        Symbol symb = compiler.createSymbol(this.name.getName());
+        TypeDefinition typeDef = enviTypes.defOfType(symb);
         if (typeDef == null){
             throw new ContextualError("Le type " + name + " n'est pas défini", this.getLocation());
         }

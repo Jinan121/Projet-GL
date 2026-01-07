@@ -18,10 +18,10 @@ import java.io.PrintStream;
 public class NoInitialization extends AbstractInitialization {
 
     @Override
-    protected void verifyInitialization(DecacCompiler compiler, Type t,
+    protected void verifyInitialization3(DecacCompiler compiler, Type t,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        System.out.println("rien");
     }
 
 

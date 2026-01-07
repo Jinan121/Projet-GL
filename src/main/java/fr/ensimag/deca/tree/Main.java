@@ -6,7 +6,6 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
-//
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 
@@ -35,8 +34,8 @@ public class Main extends AbstractMain {
         // (mais ce n'est à priori pas nécessaire).
         EnvironmentExp localEnv = new EnvironmentExp(null);
         Type voidReturn = compiler.environmentType.VOID;
-        this.declVariables.verifyListDeclVariable3(compiler,localEnv, null);
-        this.insts.verifyListInst(compiler,localEnv, null,voidReturn);
+        this.declVariables.verifyListDeclVariable3(compiler, localEnv, null);
+        this.insts.verifyListInst(compiler, localEnv, null, voidReturn);
         LOG.debug("verify Main: end");
     }
 
