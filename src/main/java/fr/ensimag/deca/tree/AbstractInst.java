@@ -1,12 +1,11 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
 
 /**
  * Instruction
@@ -25,7 +24,7 @@ public abstract class AbstractInst extends Tree {
      * @param returnType
      *          corresponds to the "return" attribute (void in the main bloc).
      */    
-    protected abstract void verifyInst(DecacCompiler compiler,
+    protected abstract void verifyInst3(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass, Type returnType) throws ContextualError;
 
     /**

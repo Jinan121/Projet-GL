@@ -43,7 +43,7 @@ public class DeclVar extends AbstractDeclVar {
                 if (typeReturn.isVoid()){
                     throw new ContextualError("La variable " + varName.getName() + " ne peut pas être de type void", this.getLocation());
                 }
-                Symbol nameReturn = this.varName.getName();
+                Symbol nameReturn = compiler.createSymbol(this.varName.getName().getName());
                 this.initialization.verifyInitialization3(compiler,typeReturn,localEnv,currentClass);
                 //Ajouter la definition name -> (var,type) à localEnv 
                 ExpDefinition def = new VariableDefinition(typeReturn, this.getLocation());

@@ -1,13 +1,15 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
+
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
+
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.tools.IndentPrintStream;
 
 /**
  * @author gl18
@@ -35,7 +37,7 @@ public class Main extends AbstractMain {
         EnvironmentExp localEnv = new EnvironmentExp(null);
         Type voidReturn = compiler.environmentType.VOID;
         this.declVariables.verifyListDeclVariable3(compiler, localEnv, null);
-        this.insts.verifyListInst(compiler, localEnv, null, voidReturn);
+        this.insts.verifyListInst3(compiler, localEnv, null, voidReturn);
         LOG.debug("verify Main: end");
     }
 

@@ -167,9 +167,17 @@ public class Identifier extends AbstractIdentifier {
     }
 
     @Override
-    public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
+    public Type verifyExpr3(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        Symbol nameVar = compiler.createSymbol(this.name.getName());
+        ExpDefinition expDef = localEnv.get(nameVar);
+        if (expDef == null){
+            throw new ContextualError("La variable " + name + " n'est pas définie", this.getLocation());
+        }
+        this.setDefinition(expDef);
+        Type typeVar = expDef.getType();
+        this.setType(typeVar);
+        return typeVar;
     }
 
     /**

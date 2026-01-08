@@ -22,7 +22,7 @@ public class NullLiteral extends AbstractExpr{
 
 
     @Override
-    public Type verifyExpr(DecacCompiler compiler,
+    public Type verifyExpr3(DecacCompiler compiler,
                            EnvironmentExp localEnv,
                            ClassDefinition currentClass)
             throws ContextualError {

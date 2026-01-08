@@ -1,15 +1,16 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
 
 /**
  * Expression, i.e. anything that has a value.
@@ -63,7 +64,7 @@ public abstract class AbstractExpr extends AbstractInst {
      * @return the Type of the expression
      *            (corresponds to the "type" attribute)
      */
-    public abstract Type verifyExpr(DecacCompiler compiler,
+    public abstract Type verifyExpr3(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError;
 
@@ -78,19 +79,28 @@ public abstract class AbstractExpr extends AbstractInst {
      * @param expectedType corresponds to the "type1" attribute            
      * @return this with an additional ConvFloat if needed...
      */
-    public AbstractExpr verifyRValue(DecacCompiler compiler,
+    public AbstractExpr verifyRValue3(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass, 
             Type expectedType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        Type type2 = this.verifyExpr3(compiler, localEnv, currentClass);
+        if (type2.sameType(expectedType)){
+            return this;
+        }       
+        if (expectedType.isFloat() && type2.isInt()){
+            return new ConvFloat(this);
+        }
+        
+        throw new ContextualError("La variable n'est pas de type " + expectedType + " mais de type " + type2 , this.getLocation());
+        
     }
     
     
     @Override
-    protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
+    protected void verifyInst3(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        this.verifyExpr3(compiler, localEnv, currentClass);
     }
 
     /**

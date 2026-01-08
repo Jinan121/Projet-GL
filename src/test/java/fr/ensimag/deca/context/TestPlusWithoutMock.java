@@ -1,13 +1,15 @@
 package fr.ensimag.deca.context;
 
+import java.io.PrintStream;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tree.AbstractExpr;
 import fr.ensimag.deca.tree.Plus;
 import fr.ensimag.deca.tree.TreeFunction;
-import java.io.PrintStream;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test for the Plus node in a manual way. The same test would be much easier to
@@ -32,7 +34,7 @@ public class TestPlusWithoutMock {
         boolean hasBeenVerified = false;
 
         @Override
-        public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
+        public Type verifyExpr3(DecacCompiler compiler, EnvironmentExp localEnv,
                 ClassDefinition currentClass) throws ContextualError {
             hasBeenVerified = true;
             return INT;
@@ -68,7 +70,7 @@ public class TestPlusWithoutMock {
         DummyIntExpression right = new DummyIntExpression();
         Plus t = new Plus(left, right);
         // check the result
-        assertTrue(t.verifyExpr(compiler, null, null).isInt());
+        assertTrue(t.verifyExpr3(compiler, null, null).isInt());
         // check that the dummy expression have been called properly.
         left.checkProperUse();
         right.checkProperUse();
