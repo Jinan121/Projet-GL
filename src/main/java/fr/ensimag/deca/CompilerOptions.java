@@ -28,8 +28,26 @@ public class CompilerOptions {
         return parallel;
     }
 
+
+    
+    public boolean getDoparser() {
+        return Doparser;
+    }
+
     public boolean getPrintBanner() {
         return printBanner;
+    }
+    public boolean getVerify() {
+        return verify;
+    }
+    public boolean getNoCheck() {
+        return noCheck;
+    }
+    public int getRegisterNumber() {
+        return RegisterNumber;
+    }
+    public boolean getWarning() {
+        return warning;
     }
     
     public List<File> getSourceFiles() {
@@ -37,17 +55,65 @@ public class CompilerOptions {
     }
 
     private int debug = 0;
-    private boolean parallel = false;
-    private boolean printBanner = false;
-    private List<File> sourceFiles = new ArrayList<File>();
+    private boolean Doparser=false; //pour l option -p creation de l arbre abstrait 
+    private boolean parallel = false; // pour l option -P donc la compilation en parrallele
+    
+    private boolean printBanner = false; //pour l option -b d affichage de la banniere
+    private boolean verify; // pour l option -v qui s arrete apres l analyse contextuelle
+    private boolean noCheck; //pour l option supprime les test a l execution des point 11.1 et 11.3
+    private int RegisterNumber =16 ;// pour l option -rX limite les registres de R0 a R{X-1}
+    private boolean warning ; // pour l option -w permet l affichage des warnings 
+    private List<File> sourceFiles = new ArrayList<File>(); 
 
     
     public void parseArgs(String[] args) throws CLIException {
         // A FAIRE : parcourir args pour positionner les options correctement.
+        for (String arg : args) {
+            switch (arg) {
+                case "-b":
+                    printBanner = true;
+                    break;
+                case "-p":
+                    Doparser = true;
+                    break;
+                case "-P":
+                    parallel = true;
+                    break;
+                case "-d":
+                    debug ++;
+                    break;
+                case "-v":
+                    verify = true;;
+                    break;
+                case "-n":
+                    noCheck = true;
+                    break;
+                case "-w":
+                    warning = true;
+                    break;
+                default:
+                    if (arg.startsWith("-")) {
+                        throw new CLIException("Unknown option: " + arg);
+                    } else {
+                        sourceFiles.add(new File(arg));
+                    }
+            }
+        }
+        //les regles d exclusion d options 
+        //l option -p et -v ne peuvent pas etre ecrite ensemble
+        if(Doparser && verify){
+            throw new CLIException("Options -p and -v are mutually exclusive.");
+        }
+        //l option -b est ecrite toute seule 
+        if(printBanner && (Doparser || parallel || verify || noCheck || warning || debug != 0 || !sourceFiles.isEmpty())){
+            throw new CLIException("Option -b must be used alone without any other option.");
+        }
+
+
         Logger logger = Logger.getRootLogger();
         // map command-line debug option to log4j's level.
         switch (getDebug()) {
-        case QUIET: break; // keep default
+        case QUIET: break; // keep default 
         case INFO:
             logger.setLevel(Level.INFO); break;
         case DEBUG:
@@ -67,7 +133,6 @@ public class CompilerOptions {
             logger.info("Java assertions disabled");
         }
 
-        throw new UnsupportedOperationException("not yet implemented");
     }
 
     protected void displayUsage() {

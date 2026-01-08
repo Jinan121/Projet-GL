@@ -1,6 +1,14 @@
 package fr.ensimag.deca;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
 import org.apache.log4j.Logger;
 
 /**
@@ -36,7 +44,28 @@ public class DecacMain {
             // compiler, et lancer l'exécution des méthodes compile() de chaque
             // instance en parallèle. Il est conseillé d'utiliser
             // java.util.concurrent de la bibliothèque standard Java.
-            throw new UnsupportedOperationException("Parallel build not yet implemented");
+            ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+            List<Future<Boolean>> futures = new ArrayList<>();
+            //instancier DecacCompiler pour chaque fichier a compiler
+            for (File deca_source : options.getSourceFiles()) {
+                Callable<Boolean> task = () -> {
+                    DecacCompiler compiler = new DecacCompiler(options, deca_source);
+                    return compiler.compile();
+                };
+                futures.add (executor.submit(task));
+            }
+
+            for (Future<Boolean> f : futures) {
+                try {
+                    error |= f.get();
+                } catch (ExecutionException | InterruptedException e){
+                    e.printStackTrace();
+                    error=true;
+                }
+            }
+
+            executor.shutdown();
+
         } else {
             for (File source : options.getSourceFiles()) {
                 DecacCompiler compiler = new DecacCompiler(options, source);

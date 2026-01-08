@@ -137,9 +137,21 @@ public class DecacCompiler {
      */
     public boolean compile() {
         String sourceFile = source.getAbsolutePath();
-        String destFile = null;
+                String destFile = null;
         // A FAIRE: calculer le nom du fichier .ass à partir du nom du
-        // A FAIRE: fichier .deca.
+        // A FAIRE: fichier .deca
+        try{
+           if(!sourceFile.endsWith(".deca")){
+            throw new DecacFatalError("Source File name must end with .deca");
+           }
+            destFile = sourceFile.substring(0, sourceFile.length() - 5) + ".ass";
+        } catch(DecacFatalError e){
+            System.err.println(e.getMessage());
+            return true;
+        }
+
+        // A FAIRE: calculer le nom du fichier .ass à partir du nom du
+        // A FAIRE: fichier .deca
         PrintStream err = System.err;
         PrintStream out = System.out;
         LOG.debug("Compiling file " + sourceFile + " to assembly file " + destFile);
