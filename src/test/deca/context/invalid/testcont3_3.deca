@@ -1,0 +1,13 @@
+// Description:
+//    Addition Context test US3
+// Erreur : absence de definition d une variable 
+// Historique:
+//    cree le 08/01/2026
+
+{
+   int a;
+   int c ;
+
+   // Doit passer.
+   c = b + a;
+}

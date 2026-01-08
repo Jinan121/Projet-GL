@@ -1,0 +1,17 @@
+// Description:
+//    Addition Context test US3
+// 
+// Historique:
+//    cree le 08/01/2026
+
+{
+   int a;
+   int b;
+   string c ;
+   int d ;
+   boolean e;
+   int f ;
+
+   // Doit passer.
+   f = b + a + d  + c;
+}

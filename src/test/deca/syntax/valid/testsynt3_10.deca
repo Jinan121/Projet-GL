@@ -1,0 +1,17 @@
+// Description:
+//    Addition et Soustraction   test US3
+// 
+// Historique:
+//    cree le 08/01/2026
+
+{
+   int a=335656;
+   int b=9555;
+   int c=5653 ;
+   int d=9556 ;
+   int e=956;
+   int f=938865 ;
+
+   // Doit passer.
+   f = b + a - d + c - e;
+}

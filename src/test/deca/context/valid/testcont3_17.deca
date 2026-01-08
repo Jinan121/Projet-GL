@@ -1,0 +1,17 @@
+// Description:
+//    Addition Context test US3
+// 
+// Historique:
+//    cree le 08/01/2026
+
+{
+   int a=342;
+   float b=5.53;
+   int c=233 ;
+   float d=233.5e34 ;
+   int e=653333333AAABBBBCC;
+   float f=0.365 ;
+
+   // Doit passer.
+   f = -b - a + d - c + e;
+}

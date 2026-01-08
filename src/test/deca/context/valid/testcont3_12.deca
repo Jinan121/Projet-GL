@@ -1,0 +1,17 @@
+// Description:
+//    Addition et Soustraction Context test US3
+// 
+// Historique:
+//    cree le 08/01/2026
+
+{
+   float a=92626.925546e5;
+   float b=9826.26552E23;
+   float c=895629.683653 ;
+   float d = 0x98768AAAabbbf.95536AAddP+53265F;
+   float e=93659.65;
+   float f =26536546;
+
+   // Doit passer.
+   f = -(b + a) - d + c - e;
+}

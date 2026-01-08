@@ -1,0 +1,17 @@
+// Description:
+//    Soustraction Context test US3
+// 
+// Historique:
+//    cree le 08/01/2026
+
+{
+   float a;
+   float b;
+   float c ;
+   float d ;
+   float e;
+   float f ;
+
+   // Doit passer.
+   f = b - a - d - c - e;
+}

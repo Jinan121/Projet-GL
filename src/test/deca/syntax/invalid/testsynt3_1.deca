@@ -1,0 +1,14 @@
+// Description:
+//    Addition  test US3
+// Erreur : mauvaise structure 
+// Historique:
+//    cree le 08/01/2026
+
+{
+   int a;
+   int b;
+   int c ;
+
+   //  Ne Doit Pas passer.
+   c = +b + a;
+}
