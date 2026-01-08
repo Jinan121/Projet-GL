@@ -107,14 +107,14 @@ STRING : '"' (STRING_CAR | '\\"' | '\\\\')* '"' ;
 MULTI_LINE_STRING : '"' (STRING_CAR | '\r'| '\n' | '\\"' | '\\\\')* '"' ;
 
 
-INCLUDE :'#include' (' ')* '"' FILENAME '"' ;
+
 
 LINE_COMMENT : '//'~('\n'| '\r' )* -> skip ;
 STAND_COMMENT : '/*' .*? '*/' -> skip ;
 
 
 TS : [ \t]+ -> skip ;
-FILENAME : (LETTER | DIGIT | '.' | '-' | '_')+ ;
-
+fragment FILENAME : (LETTER | DIGIT | '.' | '-' | '_')+ ;
+INCLUDE :'#include' (' ')* '"' FILENAME '"' ;
 
 
