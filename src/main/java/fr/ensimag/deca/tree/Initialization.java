@@ -10,6 +10,7 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
 
 /**
  * @author gl18
@@ -37,7 +38,20 @@ public class Initialization extends AbstractInitialization {
     protected void verifyInitialization3(DecacCompiler compiler, Type t,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-                this.expression.verifyRValue3(compiler, localEnv, currentClass, t);
+                // Vérifie l'expression et assure que le type est compatible avec t
+                Type exprType = this.expression.verifyExpr3(compiler, localEnv, currentClass);
+                if (exprType == null) {
+                    throw new ContextualError("Initialization expression has no type", this.getLocation());
+                }
+                // égalité parfaite => OK
+                if (exprType.sameType(t)) {
+                    return;
+                }
+                // int implicit -> conversion en flottant OK
+                if (exprType.isInt() && t.isFloat()) {
+                    return;
+                }
+                throw new ContextualError("Incompatible types in initialization: expected " + t + " but got " + exprType, this.getLocation());
     }
 
 

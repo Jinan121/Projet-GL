@@ -29,4 +29,9 @@ public abstract class AbstractDeclVar extends Tree {
     protected abstract void verifyDeclVar3(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError;
+
+    /**
+     * Genere du code pour la déclaration (alloue et initialise la variable).
+     */
+    protected abstract void codeGenDeclVar(DecacCompiler compiler);
 }

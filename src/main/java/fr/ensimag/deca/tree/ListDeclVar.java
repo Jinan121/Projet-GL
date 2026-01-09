@@ -22,6 +22,12 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
         throw new UnsupportedOperationException("Not yet implemented");
     }
 
+        public void codeGenListDeclVar(fr.ensimag.deca.DecacCompiler compiler) {
+        for (AbstractDeclVar d : getList()) {
+            d.codeGenDeclVar(compiler);
+        }
+    }
+
     /**
      * Implements non-terminal "list_decl_var" of [SyntaxeContextuelle] in pass 3
      * @param compiler contains the "env_types" attribute

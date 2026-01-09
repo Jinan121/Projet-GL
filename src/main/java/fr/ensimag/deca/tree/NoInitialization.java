@@ -7,6 +7,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 /**
  * Absence of initialization (e.g. "int x;" as opposed to "int x =
@@ -36,6 +38,12 @@ public class NoInitialization extends AbstractInitialization {
     @Override
     public void decompile(IndentPrintStream s) {
         // nothing
+    }
+
+    @Override
+    protected void codeGenInit(fr.ensimag.deca.DecacCompiler compiler, GPRegister register) {
+        // Default initialization: set to 0
+        compiler.addInstruction(new LOAD(0, register));
     }
 
     @Override
