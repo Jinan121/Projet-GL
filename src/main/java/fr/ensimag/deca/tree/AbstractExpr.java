@@ -119,6 +119,14 @@ public abstract class AbstractExpr extends AbstractInst {
     }
 
     /**
+     * Genere du code qui calcule la value de cette expression et la place
+     * dans le registre.
+     */
+    protected void codeGenExpr(fr.ensimag.deca.DecacCompiler compiler, fr.ensimag.ima.pseudocode.GPRegister register) {
+        throw new UnsupportedOperationException("codeGenExpr not implemented for " + this.getClass().getSimpleName());
+    }
+
+    /**
      * Generate code to print the expression
      *
      * @param compiler

@@ -13,6 +13,10 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.context.VariableDefinition;//
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
  * @author gl18
@@ -55,10 +59,28 @@ public class DeclVar extends AbstractDeclVar {
                 varName.setDefinition(def);
     }
 
+        @Override
+    protected void codeGenDeclVar(DecacCompiler compiler) {
+        // alloue un mot sur la pile pour la variable locale
+        compiler.addInstruction(new SUBSP(1));
+        // génère l'initialisation dans R1
+        initialization.codeGenInit(compiler, Register.R1);
+        // range la valeur dans 0(SP)
+        RegisterOffset addr = new RegisterOffset(0, Register.SP);
+        compiler.addInstruction(new STORE(Register.R1, addr));
+        // met à jour l'opérande de la variable
+        if (varName.getExpDefinition() != null) {
+            varName.getExpDefinition().setOperand(addr);
+        }
+    }
     
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+        type.decompile(s);
+        s.print(" ");
+        varName.decompile(s);
+        initialization.decompile(s);
+        s.print(";");
     }
 
     @Override

@@ -55,4 +55,8 @@ public class IntLiteral extends AbstractExpr {
         // leaf node => nothing to do
     }
 
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+        compiler.addInstruction(new LOAD(value, register));
+    }
 }
