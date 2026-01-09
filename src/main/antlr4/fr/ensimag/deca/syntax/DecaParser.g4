@@ -69,7 +69,7 @@ list_decl returns[ListDeclVar tree]
 @init   {
             $tree = new ListDeclVar();
         }
-    : decl_var_set[$tree]*
+    : (decl_var_set[$tree])*
     ;
 
 decl_var_set[ListDeclVar l]
@@ -77,6 +77,7 @@ decl_var_set[ListDeclVar l]
     ;
 
 list_decl_var[ListDeclVar l, AbstractIdentifier t]
+
     : dv1=decl_var[$t] {
         $l.add($dv1.tree);
         } (COMMA dv2=decl_var[$t] {
@@ -96,7 +97,7 @@ decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
           init = new Initialization($e.tree);
         }
       )? {
-          $tree = new DeclVar(t, $i.tree, init);
+          $tree = new DeclVar( $t, $i.tree, init);
           setLocation($tree, $i.start);
         }
     ;

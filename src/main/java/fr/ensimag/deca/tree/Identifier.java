@@ -192,6 +192,7 @@ public class Identifier extends AbstractIdentifier {
         if (typeDef == null){
             throw new ContextualError("Le type " + name + " n'est pas défini", this.getLocation());
         }
+        this.setDefinition(typeDef);
         return typeDef.getType();
     }
     
