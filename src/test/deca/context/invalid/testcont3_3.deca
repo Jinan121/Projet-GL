@@ -8,6 +8,6 @@
    int a;
    int c ;
 
-   // Doit passer.
+   // Doit etre refuse :erreur contextuelle ligne 12
    c = b + a;
 }

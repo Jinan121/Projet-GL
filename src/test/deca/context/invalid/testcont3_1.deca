@@ -6,9 +6,9 @@
 
 {
    int a;
-   int b;
-   float c ;
+   float b;
+   boolean c ;
 
-   // Doit passer.
+   // Doit etre refuse :erreur contextuelle ligne 13
    c = b + a;
 }

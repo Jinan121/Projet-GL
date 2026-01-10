@@ -9,9 +9,8 @@
    int b;
    string c ;
    int d ;
-   boolean e;
    int f ;
 
-   // Doit passer.
-   f = b + a + d  + c;
+   // Doit etre refuse :erreur contextuelle ligne 10
+   f = b + a + d + c;
 }
