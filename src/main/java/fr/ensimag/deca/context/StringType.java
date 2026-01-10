@@ -1,8 +1,6 @@
 package fr.ensimag.deca.context;
 
-import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.SymbolTable;
-import fr.ensimag.ima.pseudocode.DVal;
 
 /**
  *
@@ -22,9 +20,6 @@ public class StringType extends Type {
 
     @Override
     public boolean sameType(Type otherType) {
-        if (otherType.isString()){
-            return true;
-        }
-        return false;
+        return otherType.isString();
     }
 }

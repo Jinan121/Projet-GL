@@ -20,10 +20,7 @@ public class BooleanType extends Type {
 
     @Override
     public boolean sameType(Type otherType) {
-         if (otherType.isBoolean()){
-            return true;
-        }
-        return false;
+        return otherType.isBoolean();
     }
 
 
