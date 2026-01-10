@@ -20,7 +20,15 @@ public class Modulo extends AbstractOpArith {
     @Override
     public Type verifyExpr3(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+                Type type1 = this.getLeftOperand().verifyExpr3(compiler, localEnv, currentClass);
+                Type type2 = this.getRightOperand().verifyExpr3(compiler, localEnv, currentClass);        
+                if (type2.isInt() && type1.isInt()){
+                    this.setType(type1);
+                    return this.getType();
+                }
+                
+                throw new ContextualError("Les deux opérandes doivent être des entiers", this.getLocation());
+            
     }
 
 
