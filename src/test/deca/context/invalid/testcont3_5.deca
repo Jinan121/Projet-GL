@@ -7,10 +7,10 @@
 {
    int a;
    int b;
-   string c ;
+   String c ;
    int d ;
    int f ;
 
-   // Doit etre refuse :erreur contextuelle ligne 10
+   // Doit etre refuse :erreur contextuelle ligne 15
    f = b + a + d + c;
 }
