@@ -1,0 +1,14 @@
+// Description:
+//    Division float par boolean test US4
+// 
+// Historique:
+//    cree le 10/01/2026
+
+{
+   float a ;
+   boolean b = false;
+   float c ;
+
+   // Doit etre refuse : erreur contextuelle ligne 13
+   c = a / b;
+}
