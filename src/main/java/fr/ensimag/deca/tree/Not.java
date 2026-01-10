@@ -20,7 +20,12 @@ public class Not extends AbstractUnaryExpr {
     @Override
     public Type verifyExpr3(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+                Type typeOperand = this.getOperand().verifyExpr3(compiler, localEnv, currentClass);
+                if (typeOperand.isBoolean()){
+                    this.setType(typeOperand);
+                    return this.getType();
+                }
+                throw new ContextualError("L'opérande doit être de type boolean", this.getLocation());
     }
 
 
