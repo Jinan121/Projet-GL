@@ -52,8 +52,9 @@ public class IfThenElse extends AbstractInst {
         // Evalue la condition dans R1
         condition.codeGenExpr(compiler, Register.R1);
         // Crée les labels
-        Label elseLabel = new Label("if_else_" + compiler.getLabelCounter());
-        Label endLabel = new Label("if_end_" + compiler.getLabelCounter());
+        int id = compiler.getLabelCounter();
+        Label elseLabel = new Label("if_else_" + id);
+        Label endLabel = new Label("if_end_" + id);
         // if condition == 0 on jump a else
         compiler.addInstruction(new CMP(0, Register.R1));
         compiler.addInstruction(new BEQ(elseLabel));
