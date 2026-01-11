@@ -1,0 +1,15 @@
+// Description:
+//    Division int par float test US4 
+//
+// Resultats:
+//    Ligne 14: Affectation et division de types compatibles.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   float a = 7.6;
+
+   // Doit passer.
+   float c = 2 / a;
+}

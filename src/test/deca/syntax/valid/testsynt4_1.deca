@@ -1,0 +1,16 @@
+// Description:
+//    Multiplication float par float test US4 
+//
+// Resultats:
+//    Ligne 15: Affectation et multiplication de types compatibles.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   float a = 7.6;
+   float b;
+
+   // Doit passer.
+   float c = a * b;
+}

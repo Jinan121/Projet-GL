@@ -1,0 +1,13 @@
+// Description:
+//    Division  test US4
+// Erreur : mauvaise structure 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   int a;
+   int b;
+
+   //  Ne Doit Pas passer.
+    b / a 
+}
