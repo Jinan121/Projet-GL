@@ -10,6 +10,11 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
 
 /**
  * Full if/else if/else statement.
@@ -44,7 +49,23 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        // Evalue la condition dans R1
+        condition.codeGenExpr(compiler, Register.R1);
+        // Crée les labels
+        Label elseLabel = new Label("if_else_" + compiler.getLabelCounter());
+        Label endLabel = new Label("if_end_" + compiler.getLabelCounter());
+        // if condition == 0 on jump a else
+        compiler.addInstruction(new CMP(0, Register.R1));
+        compiler.addInstruction(new BEQ(elseLabel));
+        // branche then
+        thenBranch.codeGenListInst(compiler);
+        // apres then on jump a la fin
+        compiler.addInstruction(new BRA(endLabel));
+        // branche else
+        compiler.addLabel(elseLabel);
+        elseBranch.codeGenListInst(compiler);
+        // fin
+        compiler.addLabel(endLabel);
     }
 
     @Override

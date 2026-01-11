@@ -1,0 +1,28 @@
+// Description:
+//    test if/then
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int a;
+    a = 0;
+    if (a == 0) {
+        println("a is zero");
+    } else {
+        println("a is not zero");
+    }
+
+    a = 7;
+    if (a < 5) {
+        println("a < 5");
+    } else {
+        println("a >= 5");
+    }
+
+    // print expression in condition
+    if (a - 7 == 0) {
+        println("a equals 7");
+    } else {
+        println("a different");
+    }
+}

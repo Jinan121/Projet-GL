@@ -11,6 +11,10 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.WINT;
+import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.WSTR;
 
 /**
  * Expression, i.e. anything that has a value.
@@ -135,7 +139,19 @@ public abstract class AbstractExpr extends AbstractInst {
      * @param compiler
      */
     protected void codeGenPrint(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        // Affichgage par defaut: evalue l'expression dans R1 puis print selon le type
+        // Des sous-classes peuvent override pour optimiser à terme
+        this.codeGenExpr(compiler, Register.R1);
+        Type t = this.getType();
+        if (t.isInt()) {
+            compiler.addInstruction(new WINT());
+        } else if (t.isFloat()) {
+            compiler.addInstruction(new WFLOAT());
+        } else if (t.isString()) {
+            compiler.addInstruction(new WSTR(Register.R1));
+        } else {
+            throw new UnsupportedOperationException("print not implemented for type " + t);
+        }
     }
 
     @Override

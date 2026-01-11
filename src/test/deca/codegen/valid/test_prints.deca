@@ -1,0 +1,14 @@
+// Description:
+//    Test print + println
+// Historique:
+//    cree le 11/01/2026
+{
+    println("=== print/println tests ===");
+    print("prefix-"); println("one");
+    println(123);
+    println(1 + 2);
+    int x; x = 5;
+    println(x);
+    println("quoted \" and backslash \\\');
+    println("=== end ===");
+}
