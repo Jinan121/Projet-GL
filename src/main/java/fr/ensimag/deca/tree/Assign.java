@@ -31,6 +31,7 @@ public class Assign extends AbstractBinaryExpr {
             ClassDefinition currentClass) throws ContextualError {
         Type typeL = this.getLeftOperand().verifyExpr3(compiler, localEnv, currentClass);
         this.getRightOperand().verifyRValue3(compiler, localEnv, currentClass, typeL);
+        this.setType(typeL);
         return typeL;
     }
 
