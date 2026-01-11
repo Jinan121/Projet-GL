@@ -5,6 +5,8 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.OPP;
 
 /**
  * @author gl18
@@ -27,6 +29,13 @@ public class UnaryMinus extends AbstractUnaryExpr {
         throw new ContextualError("L'opérande doit être de type int ou float", this.getLocation());
     }
 
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register)
+    {
+        getOperand().codeGenExpr(compiler, register);
+
+        compiler.addInstruction(new OPP(register, register));
+    }
 
     @Override
     protected String getOperatorName() {
