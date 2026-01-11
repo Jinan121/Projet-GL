@@ -92,9 +92,11 @@ decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
         }
     : i=ident {
           init = new NoInitialization();
+          setLocation(init, $i.start);
         }
       (EQUALS e=expr {
           init = new Initialization($e.tree);
+          setLocation(init, $e.start);
         }
       )? {
           $tree = new DeclVar( $t, $i.tree, init);

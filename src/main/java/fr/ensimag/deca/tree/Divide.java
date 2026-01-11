@@ -3,11 +3,11 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.instructions.PUSH;
-import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.DIV;
-import fr.ensimag.ima.pseudocode.instructions.QUO;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.POP;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import fr.ensimag.ima.pseudocode.instructions.QUO;
 
 /**
  *
@@ -19,7 +19,14 @@ public class Divide extends AbstractOpArith {
         super(leftOperand, rightOperand);
     }
 
-      @Override
+
+    @Override
+    protected String getOperatorName() {
+        return "/";
+    }
+
+
+    @Override
     protected void codeGenExpr(DecacCompiler compiler, GPRegister register)
     {
         getLeftOperand().codeGenExpr(compiler, register);
@@ -49,9 +56,5 @@ public class Divide extends AbstractOpArith {
 
 
 
-    @Override
-    protected String getOperatorName() {
-        return "/";
-    }
 
 }

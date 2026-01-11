@@ -61,7 +61,7 @@ public class CompilerOptions {
     private boolean printBanner = false; //pour l option -b d affichage de la banniere
     private boolean verify; // pour l option -v qui s arrete apres l analyse contextuelle
     private boolean noCheck; //pour l option supprime les test a l execution des point 11.1 et 11.3
-    private int RegisterNumber =16 ;// pour l option -rX limite les registres de R0 a R{X-1}
+    private int RegisterNumber =15 ;// pour l option -rX limite les registres de R0 a R{X-1}
     private boolean warning ; // pour l option -w permet l affichage des warnings 
     private List<File> sourceFiles = new ArrayList<File>(); 
 

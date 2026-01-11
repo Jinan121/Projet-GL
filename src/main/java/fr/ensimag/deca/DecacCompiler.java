@@ -20,6 +20,7 @@ import java.io.PrintStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.apache.log4j.Logger;
+import fr.ensimag.deca.codegen.RegisterController;
 
 /**
  * Decac compiler instance.
@@ -39,6 +40,8 @@ import org.apache.log4j.Logger;
 public class DecacCompiler {
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
     
+
+    private final RegisterController registerController ;
     /**
      * Portable newline character.
      */
@@ -48,8 +51,12 @@ public class DecacCompiler {
         super();
         this.compilerOptions = compilerOptions;
         this.source = source;
+        this.registerController = new RegisterController(compilerOptions.getRegisterNumber()-1);
     }
 
+    public RegisterController getRegisterController() {
+        return registerController;
+    }
     /**
      * Source file associated with this compiler instance.
      */

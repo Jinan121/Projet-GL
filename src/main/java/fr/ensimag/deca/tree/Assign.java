@@ -1,10 +1,13 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.RegisterController;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
  * Assignment, i.e. lvalue = expr.
@@ -24,7 +27,16 @@ public class Assign extends AbstractBinaryExpr {
     public Assign(AbstractLValue leftOperand, AbstractExpr rightOperand) {
         super(leftOperand, rightOperand);
     }
-        
+    
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+
+        //on calcule l operande de droite 
+        getRightOperand().codeGenExpr(compiler, register);
+        //on stocke la valeur obtenue dans l operande de gauche
+        compiler.addInstruction(new STORE(register , ((Identifier)this.getLeftOperand()).getVariableDefinition().getOperand()));
+
+    }
 
     @Override
     public Type verifyExpr3(DecacCompiler compiler, EnvironmentExp localEnv,
