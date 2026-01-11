@@ -41,6 +41,6 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
             return this.getType();
         }
         
-        throw new ContextualError("Les deux types " + type1 + " et " + type2 + " ne sont pas compatibles", this.getLocation());
+        throw new ContextualError("Les deux types " + type1 + " et " + type2 + " ne sont pas compatibles pour une opération arithmétique", this.getLocation());
     }
 }

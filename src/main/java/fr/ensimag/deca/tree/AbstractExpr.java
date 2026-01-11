@@ -91,7 +91,7 @@ public abstract class AbstractExpr extends AbstractInst {
             return new ConvFloat(this);
         }
         
-        throw new ContextualError("La variable n'est pas de type " + expectedType + " mais de type " + type2 , this.getLocation());
+        throw new ContextualError("La variable n'est pas de type " + type2 + " mais de type " + expectedType , this.getLocation());
         
     }
     
@@ -113,9 +113,12 @@ public abstract class AbstractExpr extends AbstractInst {
      *            Definition of the class containing the expression, or null in
      *            the main program.
      */
-    void verifyCondition(DecacCompiler compiler, EnvironmentExp localEnv,
+    void verifyCondition3(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        Type typeCond = this.verifyExpr3(compiler, localEnv, currentClass);
+        if (!typeCond.isBoolean()){
+            throw new ContextualError("La condition n'est pas booléenne", this.getLocation());
+        }
     }
 
     /**

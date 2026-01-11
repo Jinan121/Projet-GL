@@ -20,7 +20,24 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr3(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+            Type type1 = this.getLeftOperand().verifyExpr3(compiler, localEnv, currentClass);
+            Type type2 = this.getRightOperand().verifyExpr3(compiler, localEnv, currentClass);        
+            Type boolType = compiler.environmentType.BOOLEAN;
+
+            if ((type2.isInt() && type1.isInt()) || (type1.isFloat() && type2.isFloat()) ||
+                (type1.isInt() && type2.isFloat()) || (type2.isInt() && type1.isFloat())){
+                this.setType(boolType);
+                return this.getType();
+            }
+
+            if (this.getOperatorName().equals("==")||this.getOperatorName().equals("!=")){
+               if (type1.isBoolean() && type2.isBoolean()){
+                this.setType(boolType);
+               return this.getType();
+               } 
+               throw new ContextualError("Les deux opérandes doivent être booléennes", this.getLocation());
+            }
+            throw new ContextualError("Les deux types ne sont pas comparables", this.getLocation());
     }
 
 
