@@ -271,4 +271,11 @@ public class DecacCompiler {
         return parser.parseProgramAndManageErrors(err);
     }
 
+    private int labelCounter = 0;
+
+    public int getLabelCounter() 
+    {
+        return labelCounter++;
+    }
+
 }

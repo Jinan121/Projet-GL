@@ -5,6 +5,10 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.SEQ;
 
 /**
  *
@@ -28,6 +32,16 @@ public class Not extends AbstractUnaryExpr {
                 throw new ContextualError("L'opérande doit être de type boolean", this.getLocation());
     }
 
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register)
+    {
+        getOperand().codeGenExpr(compiler, register);
+
+        compiler.addInstruction(new CMP(0, register));
+
+        // SEQ met 1 dans register si register == 0
+        compiler.addInstruction(new SEQ(register));
+    }
 
     @Override
     protected String getOperatorName() {
