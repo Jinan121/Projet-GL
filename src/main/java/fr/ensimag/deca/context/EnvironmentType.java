@@ -1,8 +1,9 @@
 package fr.ensimag.deca.context;
 
-import fr.ensimag.deca.DecacCompiler;
 import java.util.HashMap;
 import java.util.Map;
+
+import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import fr.ensimag.deca.tree.Location;
 
@@ -35,8 +36,9 @@ public class EnvironmentType {
         BOOLEAN = new BooleanType(booleanSymb);
         envTypes.put(booleanSymb, new TypeDefinition(BOOLEAN, Location.BUILTIN));
 
-        Symbol stringSymb = compiler.createSymbol("string");
+        Symbol stringSymb = compiler.createSymbol("String");
         STRING = new StringType(stringSymb);
+        envTypes.put(stringSymb, new TypeDefinition(STRING, Location.BUILTIN));
         // not added to envTypes, it's not visible for the user.
         
         Symbol nullSymb = compiler.createSymbol("null");

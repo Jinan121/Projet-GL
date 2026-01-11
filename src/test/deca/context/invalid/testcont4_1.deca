@@ -1,0 +1,14 @@
+// Description:
+//    Multiplication boolean par int test US4
+// 
+// Historique:
+//    cree le 10/01/2026
+
+{
+   int a;
+   boolean b;
+   int c ;
+
+   // Doit etre refuse : erreur contextuelle ligne 13
+   c = b / a;
+}

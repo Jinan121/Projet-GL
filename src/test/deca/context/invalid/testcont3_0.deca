@@ -9,6 +9,6 @@
    float b;
    int c ;
 
-   // Doit passer.
+   // Doit etre refuse :erreur contextuelle ligne 13
    c = b + a;
 }

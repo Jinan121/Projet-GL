@@ -1,0 +1,12 @@
+// Description:
+//    Multiplication int par String test US4
+// 
+// Historique:
+//    cree le 10/01/2026
+
+{
+   int a ;
+
+   // Doit etre refuse : erreur contextuelle ligne 11
+   a * "hello world !";
+}

@@ -1,8 +1,6 @@
 package fr.ensimag.deca.context;
 
 import fr.ensimag.deca.tools.SymbolTable;
-import fr.ensimag.ima.pseudocode.DVal;
-import fr.ensimag.ima.pseudocode.ImmediateFloat;
 
 /**
  *
@@ -22,10 +20,7 @@ public class FloatType extends Type {
 
     @Override
     public boolean sameType(Type otherType) {
-          if (otherType.isFloat()){
-            return true;
-        }
-        return false;
+        return otherType.isFloat();
     }
 
 

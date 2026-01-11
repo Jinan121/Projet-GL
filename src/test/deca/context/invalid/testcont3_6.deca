@@ -7,11 +7,10 @@
 {
    float a;
    int b;
-   string c ;
    int d ;
    boolean e;
    float f ;
 
-   // Doit passer.
-   f = b + a + d  + c;
+   // Doit etre refuse :erreur contextuelle ligne 15
+   f = b + d + a + e;
 }

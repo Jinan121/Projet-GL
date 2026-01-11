@@ -19,7 +19,9 @@ public class ConvFloat extends AbstractUnaryExpr {
     @Override
     public Type verifyExpr3(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) {
-        throw new UnsupportedOperationException("not yet implemented");
+                Type floatType = compiler.environmentType.FLOAT;
+                this.setType(floatType);
+                return floatType;  
     }
 
 

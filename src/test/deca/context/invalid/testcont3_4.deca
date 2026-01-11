@@ -7,11 +7,10 @@
 {
    int a;
    int b;
-   string c ;
    int d ;
    boolean e;
    int f ;
 
-   // Doit passer.
+   // Doit etre refuse :erreur contextuelle ligne 15
    f = b + a + d  + e;
 }

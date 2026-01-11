@@ -395,7 +395,8 @@ select_expr returns[AbstractExpr tree]
             assert($args.tree != null);
         }
         | /* epsilon */ {
-            // we matched "e.i"
+            $tree = new Selection($e1.tree, $i.tree);
+            setLocation($tree, $e1.start);
         }
         )
     ;
