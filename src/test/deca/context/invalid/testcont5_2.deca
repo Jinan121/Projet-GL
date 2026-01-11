@@ -1,0 +1,13 @@
+// Description:
+//    Comparaison float et int test US5
+//
+// Resultats:
+//    Ligne 12: Affectation et comparaison de types compatibles.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   // Doit passer.
+   boolean c = 2 < 3 > 2.5;
+}

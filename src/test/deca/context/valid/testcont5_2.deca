@@ -1,0 +1,16 @@
+// Description:
+//    Comparaison int par int test US5
+//
+// Resultats:
+//    Ligne 15: Affectation et comparaison de types compatibles.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   float a;
+   float b;
+
+   // Doit passer.
+   boolean c = a <= b;
+}

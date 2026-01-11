@@ -1,0 +1,16 @@
+// Description:
+//    Comparaison int par int test US5
+//
+// Resultats:
+//    Ligne 15: Comparaison de types compatibles mais affectation incompatible.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   int a;
+   float b;
+
+   // Leve une erreur contextuelle mais pas d'erreur de syntaxe.
+   float c = a > b;
+}

@@ -1,0 +1,13 @@
+// Description:
+//    Comparaison  test US5
+// Erreur : mauvais operateur : ligne 12
+// Historique:
+//    cree le 11/01/2026
+
+{
+   int a;
+   int b;
+
+   //  Ne Doit Pas passer.
+   boolean c = b << a;
+}

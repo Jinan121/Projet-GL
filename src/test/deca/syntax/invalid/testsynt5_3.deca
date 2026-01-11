@@ -1,0 +1,15 @@
+// Description:
+//    Comparaison  test US5
+// Erreur : Mauvais operateur d'assignation : ligne 12
+// Historique:
+//    cree le 11/01/2026
+
+{
+   int a;
+   int b;
+   int d; 
+   int e; 
+
+   //  Ne Doit Pas passer.
+   boolean c == b > a > d < e;
+}
