@@ -1,0 +1,17 @@
+// Description:
+//    Test Modulo
+//
+// Resultats:
+//    Ligne 15: modulo de types compatibles (int et float).
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int a;
+    int b;
+    float c;
+   // Doit lever une erreur contextuelle.
+   c % a % b;
+   
+}

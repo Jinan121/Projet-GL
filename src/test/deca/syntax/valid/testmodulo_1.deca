@@ -1,0 +1,16 @@
+// Description:
+//    Test Modulo
+//
+// Resultats:
+//    Ligne 12: Modulo de types incompatibles (float et int)
+// mais syntaxe correcte.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{   int a;
+    int b;
+    float c;
+   // Doit lever une erreur contextuelle mais pas d'erreur syntaxique
+   c % a % b;
+}

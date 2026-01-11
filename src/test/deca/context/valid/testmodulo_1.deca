@@ -1,0 +1,17 @@
+// Description:
+//    Test Modulo
+//
+// Resultats:
+//    Ligne 15: Affectation et modulo de types compatibles.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int a;
+    int b;
+    int c;
+   // Doit passer.
+   c % a % b;
+   
+}

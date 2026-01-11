@@ -1,0 +1,14 @@
+// Description:
+//    Test Modulo
+//
+// Resultats:
+//    Ligne 12: Modulo de types incompatibles ()float et int.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   // Doit lever une erreur contextuelle.
+   float a = 2 % 1.5;
+   
+}
