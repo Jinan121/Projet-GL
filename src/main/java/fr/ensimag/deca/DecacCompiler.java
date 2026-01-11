@@ -130,6 +130,23 @@ public class DecacCompiler {
         return symbolTable.create(name);
     }
 
+
+    private int globalVarRank = 0; // Le compteur k
+
+/**
+ pour le codegen afin de placer les variables globales en memoire
+ */
+    public int getIncrementglobalVarRank() {
+        this.globalVarRank += 1;
+        return this.globalVarRank ;
+        
+    }
+    public int getglobalVarRank() {
+        return this.globalVarRank ;
+        
+    }
+
+
     /**
      * Run the compiler (parse source file, generate code)
      *

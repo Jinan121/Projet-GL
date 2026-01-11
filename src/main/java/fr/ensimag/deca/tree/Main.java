@@ -28,6 +28,10 @@ public class Main extends AbstractMain {
         this.insts = insts;
     }
 
+
+    public int getNbVariables() {
+        return declVariables.size();
+    }
     @Override
     protected void verifyMain3(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify Main: start");
@@ -43,8 +47,11 @@ public class Main extends AbstractMain {
 
     @Override
     protected void codeGenMain(DecacCompiler compiler) {
-        // emet les générations de code pour les déclarations de variables
+        // A FAIRE  les générations de code pour les déclarations de variables
+        compiler.addComment("Declarations of variables:");
+
         declVariables.codeGenListDeclVar(compiler);
+        
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);
     }
