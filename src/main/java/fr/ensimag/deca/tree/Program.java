@@ -7,6 +7,10 @@ import fr.ensimag.ima.pseudocode.instructions.*;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
+import fr.ensimag.ima.pseudocode.instructions.HALT;
+import fr.ensimag.ima.pseudocode.instructions.TSTO;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.ADDSP;
 
 /**
  * Deca complete program (class definition plus main block)
@@ -42,9 +46,26 @@ public class Program extends AbstractProgram {
     @Override
     public void codeGenProgram(DecacCompiler compiler) {
         // A FAIRE: compléter ce squelette très rudimentaire de code
+
+        //teste TSTO avec le nombre de variables globales
+        int k = main.getNbVariables();
+        compiler.addInstruction(new TSTO(k));
+        //BOV pile_pleine
+        compiler.addInstruction(new BOV(new Label("pile_pleine")));
+        //ADDSp nombre de variables globales
+        compiler.addInstruction(new ADDSP(k));
+        
+        //debut du code du main
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
+
         compiler.addInstruction(new HALT());
+
+        //message d erreur
+        compiler.addLabel(new Label("pile_pleine"));
+        compiler.addComment("Error: stack overflow");
+        compiler.addInstruction(new WSTR("pile pleine"));
+        compiler.addInstruction(new WNL());
     }
 
     @Override

@@ -61,17 +61,25 @@ public class DeclVar extends AbstractDeclVar {
 
         @Override
     protected void codeGenDeclVar(DecacCompiler compiler) {
-        // alloue un mot sur la pile pour la variable locale
-        compiler.addInstruction(new SUBSP(1));
-        // génère l'initialisation dans R1
-        initialization.codeGenInit(compiler, Register.R1);
-        // range la valeur dans 0(SP)
-        RegisterOffset addr = new RegisterOffset(0, Register.SP);
-        compiler.addInstruction(new STORE(Register.R1, addr));
-        // met à jour l'opérande de la variable
-        if (varName.getExpDefinition() != null) {
-            varName.getExpDefinition().setOperand(addr);
+        // Alloue un espace sur la pile dans la zone ADDSP reserve pour les variables gobales
+        //doit etre dans k(GB) avec k l ordre d appel de la declaration de variable
+        int k= compiler.getIncrementglobalVarRank();
+        RegisterOffset gbAddr = new RegisterOffset(k, Register.GB);
+        if (this.varName.getExpDefinition() != null) {
+            this.varName.getVariableDefinition().setOperand(gbAddr);
         }
+
+
+
+        if(initialization instanceof NoInitialization) {
+            
+        }else{
+            //pour que l initialisation mette la valeur dans R1
+            initialization.codeGenInit(compiler, Register.getR(2));
+            // stocke la valeur de R1 dans l adresse de la variable
+            compiler.addInstruction(new STORE(Register.getR(2), gbAddr));
+        }
+
     }
     
     @Override

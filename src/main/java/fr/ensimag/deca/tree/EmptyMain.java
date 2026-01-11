@@ -22,6 +22,11 @@ public class EmptyMain extends AbstractMain {
         throw new UnsupportedOperationException("not yet implemented");
     }
 
+    @Override
+    public int getNbVariables() {
+        return 0;
+    }
+
     /**
      * Contains no real information => nothing to check.
      */
