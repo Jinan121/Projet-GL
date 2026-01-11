@@ -9,7 +9,7 @@
    float b=5.53;
    int c=233 ;
    float d=233.5e34 ;
-   int e=653333333AAABBBBCC;
+   float e = 653333333;
    float f=0.365 ;
 
    // Doit passer.

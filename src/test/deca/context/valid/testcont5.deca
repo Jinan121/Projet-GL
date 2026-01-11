@@ -10,11 +10,12 @@
 {
  // Doit passer.
  int a , c;
- a=6;
- c=7;
+ 
  float b=0.7 ,d=8.0 ;
 
  boolean x=true , y=false ;
 
+a=6;
+c=7;
 
 }
