@@ -8,7 +8,7 @@
 //    cree le 11/01/2026
 
 {
-   // Doit lever une erreur contextuelle mais pas d'erruer syntaxique.
+   // Doit lever une erreur contextuelle mais pas d'erreur syntaxique.
    float a = 2 % ! true;
    
 }
