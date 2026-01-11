@@ -89,7 +89,7 @@ fragment DIGITHEX : ('0'..'9'
                   )
                   ;
 fragment NUMHEX : DIGITHEX+ ;
-FLOATHEX : ('0x' | '0X') NUMHEX '.' NUMHEX ('P' | 'p') SIGN? NUM ('F' |'f')? ;
+fragment FLOATHEX : ('0x' | '0X') NUMHEX '.' NUMHEX ('P' | 'p') SIGN? NUM ('F' |'f')? ;
 FLOAT : FLOATDEC | FLOATHEX ;
 
 
