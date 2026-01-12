@@ -2,12 +2,14 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.ImmediateInteger;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.instructions.CMP;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.BNE;
 
 /**
  *
@@ -23,23 +25,41 @@ public class Or extends AbstractOpBool {
     @Override
     protected void codeGenExpr(DecacCompiler compiler, GPRegister register)
     {
-        Label endLabel = new Label("or_end_" + compiler.getLabelCounter());
-        Label trueLabel = new Label("or_true_" + compiler.getLabelCounter());
+
+
+        int labelCounter = compiler.getLabelCounter();
+        Label endLabel = new Label("and_end_" + labelCounter);
+        Label trueLabel = new Label("or_true_" + labelCounter);
 
         getLeftOperand().codeGenExpr(compiler, register);
-        
-        compiler.addInstruction(new CMP(0, register));
 
-        compiler.addInstruction(new BEQ(new Label("or_eval_right_" + (compiler.getLabelCounter() - 1))));
+        //si la composante de gauche est vraie vrai ou n importe quoi donnne vrai donc 
+        //on saute a vrai 
+        compiler.addInstruction(new CMP(new ImmediateInteger(0), register));
+        compiler.addInstruction(new BNE(trueLabel));
 
-        compiler.addInstruction(new LOAD(1, register));
-
-        compiler.addInstruction(new BRA(endLabel));
-
-        compiler.addLabel(new Label("or_eval_right_" + (compiler.getLabelCounter() - 1)));  
+        //sinon si le resultat de gauche est faux on calcule celui de droite
+        //la valeur de celle ci vient ecraser la premiere dans register
         getRightOperand().codeGenExpr(compiler, register);
 
+        //a ce stade le resultat depend uniquement de la valeur de droite
+
+        //on cherche si la composante de droite est vraie 
+        //dans le cas echeant on saute a vrai 
+        compiler.addInstruction(new CMP(new ImmediateInteger(0), register));
+        compiler.addInstruction(new BNE(trueLabel));
+
+        //la on est sur que le resultat est faux 
+        compiler.addInstruction(new BRA(endLabel));
+
+        //pour que l on sache ou sauter on ajoute le label
+        compiler.addLabel(trueLabel);
+        //on stocke 1 dans le resultat
+        compiler.addInstruction(new LOAD( new ImmediateInteger(1), register));
+
         compiler.addLabel(endLabel);
+
+
     }
 
     @Override

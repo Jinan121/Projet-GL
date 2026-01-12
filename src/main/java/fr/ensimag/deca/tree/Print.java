@@ -1,5 +1,7 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.DecacCompiler;
+
 /**
  * @author gl18
  * @date 01/01/2026
@@ -12,6 +14,8 @@ public class Print extends AbstractPrint {
     public Print(boolean printHex, ListExpr arguments) {
         super(printHex, arguments);
     }
+
+
 
     @Override
     String getSuffix() {

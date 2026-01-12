@@ -8,6 +8,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 /**
  *
@@ -34,6 +36,14 @@ public class BooleanLiteral extends AbstractExpr {
         return boolType;
     }
 
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler , GPRegister register){
+        int intvalue =this.getValue() ? 1 : 0;
+
+        compiler.addInstruction(new LOAD(intvalue, register));
+
+    }
 
     @Override
     public void decompile(IndentPrintStream s) {

@@ -10,6 +10,11 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
 
 /**
  *
@@ -37,7 +42,23 @@ public class While extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        int id = compiler.getLabelCounter();
+        Label startLabel = new Label("while_start_" + id);
+        Label endLabel = new Label("while_end_" + id);
+
+        // début de la boucle
+        compiler.addLabel(startLabel);
+        // evalue la condition dans R1
+        condition.codeGenExpr(compiler, Register.R1);
+        // if condition == 0 jump a la fin
+        compiler.addInstruction(new CMP(0, Register.R1));
+        compiler.addInstruction(new BEQ(endLabel));
+        // corps de la boucle
+        body.codeGenListInst(compiler);
+        // jump au debut
+        compiler.addInstruction(new BRA(startLabel));
+        // label de fin
+        compiler.addLabel(endLabel);
     }
 
     @Override

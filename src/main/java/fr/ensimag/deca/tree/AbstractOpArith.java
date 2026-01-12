@@ -30,13 +30,17 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
         }
 
         if (type1.isInt() && type2.isFloat()){
-            this.setLeftOperand(new ConvFloat(this.getLeftOperand()));
+            ConvFloat convf = new ConvFloat(this.getLeftOperand());
+            convf.setType(type2);
+            this.setLeftOperand(convf);
             this.setType(type2);
             return this.getType();
         }
 
         if (type2.isInt() && type1.isFloat()){
-            this.setRightOperand(new ConvFloat(this.getRightOperand()));
+            ConvFloat convf = new ConvFloat(this.getRightOperand());
+            convf.setType(type1);
+            this.setRightOperand(convf);
             this.setType(type1);
             return this.getType();
         }

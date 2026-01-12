@@ -1,12 +1,14 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.RegisterController;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.instructions.PUSH;
-import fr.ensimag.ima.pseudocode.instructions.POP;
+import fr.ensimag.ima.pseudocode.instructions.ADD;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.MUL;
-
+import fr.ensimag.ima.pseudocode.instructions.POP;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
 
 /**
  * @author gl18
@@ -18,18 +20,34 @@ public class Multiply extends AbstractOpArith {
     }
 
 
-     @Override
+    @Override
     protected void codeGenExpr(DecacCompiler compiler, GPRegister register)
     {
+
+        //on cree le champs controlleur de registre
+        RegisterController registerController = compiler.getRegisterController();
+
+        // mettre la valeur d'operande gauche dans register
         getLeftOperand().codeGenExpr(compiler, register);
 
-        compiler.addInstruction(new PUSH(register));
+        //pour l operande de droite on cherche un registre libre
+        GPRegister freeReg = registerController.getFreeRegister(); 
 
-        getRightOperand().codeGenExpr(compiler, register);
+        if (freeReg!= null){
+            getRightOperand().codeGenExpr(compiler, freeReg);
+            compiler.addInstruction(new MUL(freeReg , register));
+            //on libere le registre qu on vient d utiliser
+            registerController.releaseRegister();
+        }else{
+            compiler.addInstruction(new PUSH(register));
+            //mettre la valeur de l operande de gauche dans le registre register
+            getRightOperand().codeGenExpr(compiler, register);
+            //mettre l operande de gauche dans R1
+            compiler.addInstruction(new POP(Register.R1));
+            //on passe maintenant a la multiplication 
+            compiler.addInstruction(new MUL(Register.R1, register));
 
-        compiler.addInstruction(new POP(Register.R1));
-
-        compiler.addInstruction(new MUL(Register.R1, register));
+        }
     }
 
 

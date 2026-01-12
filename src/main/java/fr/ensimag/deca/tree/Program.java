@@ -7,10 +7,8 @@ import fr.ensimag.ima.pseudocode.instructions.*;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
-import fr.ensimag.ima.pseudocode.instructions.HALT;
-import fr.ensimag.ima.pseudocode.instructions.TSTO;
+
 import fr.ensimag.ima.pseudocode.Label;
-import fr.ensimag.ima.pseudocode.instructions.ADDSP;
 
 /**
  * Deca complete program (class definition plus main block)
@@ -66,6 +64,13 @@ public class Program extends AbstractProgram {
         compiler.addComment("Error: stack overflow");
         compiler.addInstruction(new WSTR("pile pleine"));
         compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
+        //division par zero
+        compiler.addLabel(new Label("div_by_zero"));
+        compiler.addComment("Error: division by zero");
+        compiler.addInstruction(new WSTR("division par zero"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
 
     @Override

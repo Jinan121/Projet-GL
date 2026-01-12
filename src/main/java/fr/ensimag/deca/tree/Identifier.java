@@ -19,6 +19,8 @@ import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 /**
  * Deca Identifier
@@ -218,6 +220,12 @@ public class Identifier extends AbstractIdentifier {
     @Override
     String prettyPrintNode() {
         return "Identifier (" + getName() + ")";
+    }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+        // on va maintenant stocke l identifieur de la variable dans le registre
+        compiler.addInstruction(new LOAD(this.getVariableDefinition().getOperand() , register));
     }
 
     @Override
