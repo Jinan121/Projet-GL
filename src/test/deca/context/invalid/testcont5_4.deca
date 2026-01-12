@@ -1,0 +1,14 @@
+// Description:
+//    Comparaison  test US5
+// Erreur : Absence de parentheses : ligne 13
+// Historique:
+//    cree le 11/01/2026
+
+{
+   int a;
+   int b;
+   float c;
+
+   //  Ne Doit Pas passer.
+   boolean d = ! c != b > a;
+}

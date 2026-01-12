@@ -1,0 +1,26 @@
+// Description:
+//    if then elseif then else test US8
+//
+// Resultats:
+//    Lignes 17 à 23: Affectation de types compatibles et conditions booleennes.
+// 
+// Historique:
+//    cree le 12/01/2026
+
+{
+   boolean a;
+   boolean b;
+   int d;
+   int e;
+
+   // Doit passer.
+   if (a){
+    e = 5;
+    d = 4;
+   } else if (!b){
+    e = 4;
+    d = 5;
+   } else {
+    e = d ;
+   }
+}

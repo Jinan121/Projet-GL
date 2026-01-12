@@ -1,0 +1,19 @@
+// Description:
+//    Comparaison int et int test US5
+//
+// Resultats:
+//    Ligne 17: Affectation et comparaison de types compatibles.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   int a;
+   int b;
+   int d;
+   int e;
+
+   // Doit passer.
+   boolean c = e != d;
+   a <= b;
+}

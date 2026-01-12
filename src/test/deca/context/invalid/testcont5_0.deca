@@ -1,0 +1,17 @@
+// Description:
+//    Comparaison int, float et int test US5
+//
+// Resultats:
+//    Ligne 15: Comparaison de types incompatibles.
+// 
+// Historique:
+//    cree le 11/01/2026
+
+{
+   float a;
+   int b;
+   float d;
+
+   // Doit passer.
+   boolean c = d < a > b;
+}

@@ -1,0 +1,24 @@
+// Description:
+//    if then else test US8
+//
+// Resultats:
+//    Ligne 17: Affectation et comparaison de types compatibles.
+// 
+// Historique:
+//    cree le 12/01/2026
+
+{
+   int a;
+   int b;
+   int d;
+   int e;
+
+   // Doit passer.
+   if (a==b){
+    e = 5;
+    d = 4;
+   } else {
+    e = 4;
+    d = 5;
+   }
+}
