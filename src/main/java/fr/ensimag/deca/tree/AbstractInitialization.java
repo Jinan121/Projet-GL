@@ -30,6 +30,6 @@ public abstract class AbstractInitialization extends Tree {
     /**
      * Génération du code lié à l'initialisation.
      */
-    protected abstract void codeGenInit(DecacCompiler compiler, GPRegister register);
+    protected abstract void codeGenInit(DecacCompiler compiler, GPRegister register, fr.ensimag.deca.context.Type type);
 
 }

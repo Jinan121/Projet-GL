@@ -80,7 +80,7 @@ public class Initialization extends AbstractInitialization {
     }
 
     @Override
-    protected void codeGenInit(DecacCompiler compiler, GPRegister register){
+    protected void codeGenInit(DecacCompiler compiler, GPRegister register, fr.ensimag.deca.context.Type type){
         expression.codeGenExpr(compiler, register);
     }
 }

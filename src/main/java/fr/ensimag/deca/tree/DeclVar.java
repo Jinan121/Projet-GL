@@ -61,7 +61,7 @@ public class DeclVar extends AbstractDeclVar {
                 varName.setDefinition(def);
     }
 
-        @Override
+    @Override
     protected void codeGenDeclVar(DecacCompiler compiler) {
         // Alloue un espace sur la pile dans la zone ADDSP reserve pour les variables gobales
         //doit etre dans k(GB) avec k l ordre d appel de la declaration de variable
@@ -73,14 +73,16 @@ public class DeclVar extends AbstractDeclVar {
 
 
 
-        if(initialization instanceof NoInitialization) {
-            
-        }else{
-            //pour que l initialisation mette la valeur dans R1
-            initialization.codeGenInit(compiler, Register.getR(2));
-            // stocke la valeur de R1 dans l adresse de la variable
-            compiler.addInstruction(new STORE(Register.getR(2), gbAddr));
+        // Determine le type déclaré de la variable pour l'initialisation
+        fr.ensimag.deca.context.Type declaredType = null;
+        try {
+            declaredType = this.varName.getVariableDefinition().getType();
+        } catch (Exception e) {
+            // fallback: leave declaredType en tant que null
         }
+        // genere initialisation dans R2 puis range en adresse globale
+        initialization.codeGenInit(compiler, Register.getR(2), declaredType);
+        compiler.addInstruction(new STORE(Register.getR(2), gbAddr));
 
     }
     

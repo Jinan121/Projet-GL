@@ -10,6 +10,7 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.ImmediateFloat;
 
 /**
  * Absence of initialization (e.g. "int x;" as opposed to "int x =
@@ -41,9 +42,13 @@ public class NoInitialization extends AbstractInitialization {
     }
 
     @Override
-    protected void codeGenInit(fr.ensimag.deca.DecacCompiler compiler, GPRegister register) {
-        // Default initialization: set to 0
-        compiler.addInstruction(new LOAD(0, register));
+    protected void codeGenInit(fr.ensimag.deca.DecacCompiler compiler, GPRegister register, fr.ensimag.deca.context.Type type) {
+        // Initialisation par défaut 0 pour int 0.0 pour float
+        if (type.isFloat()) {
+            compiler.addInstruction(new LOAD(new ImmediateFloat(0.0f), register));
+        } else {
+            compiler.addInstruction(new LOAD(0, register));
+        }
     }
 
     @Override
