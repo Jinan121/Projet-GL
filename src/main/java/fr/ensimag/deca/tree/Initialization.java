@@ -49,6 +49,14 @@ public class Initialization extends AbstractInitialization {
                 }
                 // int implicit -> conversion en flottant OK
                 if (exprType.isInt() && t.isFloat()) {
+                    ConvFloat convf = new ConvFloat(this.expression);
+
+                    //on set le type pour ne pas avoir de probleme dans codegen
+                    //mais si l abre s affiche pour la partie c elle sera fausse 
+                    convf.setType(t);
+                    //en cpu les flottant et les entiers ne s ecrivent de la meme maniere 
+                    //on met donc a jour l ecriture de l expression
+                    this.expression = convf;
                     return;
                 }
                 throw new ContextualError("Incompatible types in initialization: expected " + t + " but got " + exprType, this.getLocation());
