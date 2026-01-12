@@ -23,7 +23,7 @@ public class Greater extends AbstractOpIneq {
     }
 
     @Override
-    protected void codeGen(DecacCompiler compiler, GPRegister register)
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register)
     {
         //mettre l operande de gauche dans le registre register
         getLeftOperand().codeGenExpr(compiler, register);

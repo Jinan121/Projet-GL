@@ -27,7 +27,8 @@ public class RegisterController {
         // Logique pour retourner R2, puis R3, etc.
         // Et lever une erreur ou gérer le PUSH si on dépasse nbrRegistresMax
         if (nbrRegister < nbrRegistresMax) {
-            return Register.getR(nbrRegister++);
+            nbrRegister ++;
+            return Register.getR(nbrRegister);
         }
         return null;
     }
