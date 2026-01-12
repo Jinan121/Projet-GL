@@ -8,6 +8,10 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.RFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 /**
  *
@@ -38,6 +42,14 @@ public class ReadFloat extends AbstractReadExpr {
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         // leaf node => nothing to do
+    }
+
+    @Override
+    protected void codeGenExpr(fr.ensimag.deca.DecacCompiler compiler, GPRegister register){
+        compiler.addInstruction(new RFLOAT());
+        if (!register.equals(Register.R1)){
+            compiler.addInstruction(new LOAD(Register.R1, register));
+        }
     }
 
 }
