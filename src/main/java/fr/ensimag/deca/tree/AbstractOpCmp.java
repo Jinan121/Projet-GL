@@ -24,12 +24,24 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
             Type type2 = this.getRightOperand().verifyExpr3(compiler, localEnv, currentClass);        
             Type boolType = compiler.environmentType.BOOLEAN;
 
-            if ((type2.isInt() && type1.isInt()) || (type1.isFloat() && type2.isFloat()) ||
-                (type1.isInt() && type2.isFloat()) || (type2.isInt() && type1.isFloat())){
+            if ((type2.isInt() && type1.isInt()) || (type1.isFloat() && type2.isFloat())){
                 this.setType(boolType);
                 return this.getType();
             }
 
+            if ((type2.isInt() && type1.isFloat())){
+                this.setRightOperand(new ConvFloat(this.getRightOperand()));
+                this.getRightOperand().verifyExpr3(compiler, localEnv, currentClass);  
+                this.setType(boolType);
+                return this.getType();
+            }
+
+            if ((type1.isInt() && type2.isFloat())){
+                this.setLeftOperand(new ConvFloat(this.getLeftOperand()));
+                this.getLeftOperand().verifyExpr3(compiler, localEnv, currentClass); 
+                this.setType(boolType);
+                return this.getType();
+            }
             if (this.getOperatorName().equals("==")||this.getOperatorName().equals("!=")){
                if (type1.isBoolean() && type2.isBoolean()){
                 this.setType(boolType);
