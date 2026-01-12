@@ -1,0 +1,31 @@
+// Description:
+//    while test US10
+//
+// Resultats:
+//    Lignes 17 à 30: Affectation de types compatibles et conditions booleennes.
+// 
+// Historique:
+//    cree le 12/01/2026
+
+{
+   boolean a;
+   boolean b;
+   boolean c;
+   int d;
+   int e;
+
+   // Doit passer.
+   if (a || b){
+    e = 5;
+    d = 4;
+   } else if (a && !b){
+    e = 4;
+    d = 5;
+    while (c && !b){
+        e = 6;
+        c = !c;
+    }
+   } else {
+    e = d ;
+   }
+}
