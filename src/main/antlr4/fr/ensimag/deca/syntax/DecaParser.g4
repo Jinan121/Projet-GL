@@ -192,8 +192,13 @@ if_then_else returns[IfThenElse tree]
         ListInst elseBranch = finalElseBranch;
         for (int i = cond_liste.size() - 1; i >= 0; i--) {
             $tree = new IfThenElse(cond_liste.get(i), then_liste.get(i), elseBranch);
+            //on fait un setLocation au niveau de chaque if
+            setLocation($tree , $if1);
+             
+            //l autre noeud que l on cree se place dans le else
             elseBranch = new ListInst();
             elseBranch.add($tree);
+            setLocation(elseBranch , $if1);
         }
     }
     ;
@@ -388,20 +393,22 @@ select_expr returns[AbstractExpr tree]
             assert($e.tree != null);
             $tree = $e.tree;
         }
+    /* on ne s occupe pour l instant de la partie sans objet 
     | e1=select_expr DOT i=ident {
             assert($e1.tree != null);
             assert($i.tree != null);
         }
         (o=OPARENT args=list_expr CPARENT {
-            // we matched "e1.i(args)"
-            assert($args.tree != null);
+            // $tree = new MethodCall($e1.tree, $i.tree, $args.tree);
+            // setLocation($tree, $e1.start);
         }
-        | /* epsilon */ {
-            $tree = new Selection($e1.tree, $i.tree);
-            setLocation($tree, $e1.start);
+        | {
+            // $tree = new Selection($e1.tree, $i.tree);
+            // setLocation($tree, $e1.start);
         }
         )
-    ;
+    */
+    ; //
 
 primary_expr returns[AbstractExpr tree]
     : ident {
@@ -415,6 +422,7 @@ primary_expr returns[AbstractExpr tree]
         }
     | OPARENT expr CPARENT {
             assert($expr.tree != null);
+            $tree=$expr.tree;
         }
     | READINT OPARENT CPARENT {
         }

@@ -10,6 +10,7 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.ImmediateInteger;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.CMP;
@@ -51,12 +52,13 @@ public class IfThenElse extends AbstractInst {
     protected void codeGenInst(DecacCompiler compiler) {
         // Evalue la condition dans R1
         condition.codeGenExpr(compiler, Register.R1);
+
         // Crée les labels
         int id = compiler.getLabelCounter();
         Label elseLabel = new Label("if_else_" + id);
         Label endLabel = new Label("if_end_" + id);
         // if condition == 0 on jump a else
-        compiler.addInstruction(new CMP(0, Register.R1));
+        compiler.addInstruction(new CMP(new ImmediateInteger(0), Register.R1));
         compiler.addInstruction(new BEQ(elseLabel));
         // branche then
         thenBranch.codeGenListInst(compiler);
