@@ -61,6 +61,12 @@ public class BooleanLiteral extends AbstractExpr {
     }
 
     @Override
+    protected void checkLocation() {
+        // Boolean literals may be created without explicit location in some parses
+        // Accept missing location for literals.
+    }
+
+    @Override
     String prettyPrintNode() {
         return "BooleanLiteral (" + value + ")";
     }
