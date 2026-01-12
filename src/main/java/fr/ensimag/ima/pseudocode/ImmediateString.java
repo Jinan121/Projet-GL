@@ -6,7 +6,7 @@ package fr.ensimag.ima.pseudocode;
  * @author Ensimag
  * @date 01/01/2026
  */
-public class ImmediateString extends Operand {
+public class ImmediateString extends DAddr {
     private String value;
 
     public ImmediateString(String value) {
