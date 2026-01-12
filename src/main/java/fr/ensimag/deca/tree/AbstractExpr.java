@@ -14,6 +14,7 @@ import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.WINT;
 import fr.ensimag.ima.pseudocode.instructions.WNL;
 import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
@@ -138,6 +139,10 @@ public abstract class AbstractExpr extends AbstractInst {
      * dans le registre.
      */
     protected void codeGenExpr(fr.ensimag.deca.DecacCompiler compiler, fr.ensimag.ima.pseudocode.GPRegister register) {
+        if (this instanceof NullLiteral) {
+            compiler.addInstruction(new LOAD(0, register));
+            return;
+        }
         throw new UnsupportedOperationException("codeGenExpr not implemented for " + this.getClass().getSimpleName());
     }
 
