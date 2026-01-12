@@ -21,7 +21,6 @@ public class Plus extends AbstractOpArith {
     @Override
     protected void codeGenExpr(DecacCompiler compiler, GPRegister register)
     {
-        int nbrRegistresMax = compiler.getCompilerOptions().getRegisterNumber();
 
         //on cree le champs controlleur de registre
         RegisterController registerController = compiler.getRegisterController();
