@@ -1,0 +1,37 @@
+// Description:
+//    if then elseif then else test US8
+//
+// Resultats:
+//    Lignes 17 à 23: Affectation de types compatibles, imbrication de blocs if then else et 
+//    conditions booleennes.
+// 
+// Historique:
+//    cree le 12/01/2026
+
+{
+   boolean a;
+   boolean b;
+   int d;
+   int e;
+   int f;
+   float g;
+
+   // Doit passer.
+   if (a){
+    e = 5;
+    d = 4;
+   } else if (!b){
+    e = 4;
+    d = 5; 
+    if (e == 4){
+        f = 6;
+    } else {
+        f = 7;
+        if (d == 5){
+            g = 48;
+        }
+    }
+   } else {
+    e = d ;
+   }
+}
