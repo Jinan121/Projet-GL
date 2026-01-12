@@ -15,6 +15,7 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.WINT;
+import fr.ensimag.ima.pseudocode.instructions.WNL;
 import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
 import fr.ensimag.ima.pseudocode.instructions.WSTR;
 import fr.ensimag.deca.tree.ConvFloat;
@@ -147,15 +148,18 @@ public abstract class AbstractExpr extends AbstractInst {
      */
     protected void codeGenPrint(DecacCompiler compiler) {
         // Affichgage par defaut: evalue l'expression dans R1 puis print selon le type
-        // Des sous-classes peuvent override pour optimiser à terme
+    
+        //on calcule l expression et on le force dans R1
         this.codeGenExpr(compiler, Register.R1);
         Type t = this.getType();
-        if (t.isInt()) {
+
+        //Comme le boolean est considere comme pouvant valoir 0 ou 1
+        //on le met ensemble avec les entiers  
+        if (t.isInt()|| t.isBoolean()) {
             compiler.addInstruction(new WINT());
         } else if (t.isFloat()) {
             compiler.addInstruction(new WFLOAT());
-        } else if (t.isString()) {
-            compiler.addInstruction(new WSTR(Register.R1));
+            
         } else {
             throw new UnsupportedOperationException("print not implemented for type " + t);
         }
