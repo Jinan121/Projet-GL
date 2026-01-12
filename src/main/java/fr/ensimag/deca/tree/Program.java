@@ -71,6 +71,12 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WSTR("division par zero"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
+        //modulo par zero
+        compiler.addLabel(new Label("modul_by_zero"));
+        compiler.addComment("Error: modulo by zero");
+        compiler.addInstruction(new WSTR("modulo  zero"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
 
     @Override
