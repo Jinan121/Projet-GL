@@ -226,9 +226,17 @@ public class DecacCompiler {
         }
         assert(prog.checkAllLocations());
 
-
+        //la on va commencer le verify 
         prog.verifyProgram(this);
         assert(prog.checkAllDecorations());
+
+        //si on passe l option -v a decac 
+        if(getDoverify()){
+            LOG.info("Option -v choisi verification du code");
+            return false;
+        }
+
+
 
         addComment("start main program");
         prog.codeGenProgram(this);
@@ -283,6 +291,10 @@ public class DecacCompiler {
     public int getLabelCounter() 
     {
         return labelCounter++;
+    }
+    
+    public boolean getDoverify(){
+        return this.compilerOptions.getVerify();
     }
 
 }
