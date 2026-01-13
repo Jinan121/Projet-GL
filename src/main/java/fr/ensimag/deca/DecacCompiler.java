@@ -12,6 +12,8 @@ import fr.ensimag.ima.pseudocode.AbstractLine;
 import fr.ensimag.ima.pseudocode.IMAProgram;
 import fr.ensimag.ima.pseudocode.Instruction;
 import fr.ensimag.ima.pseudocode.Label;
+// added for ARM
+import fr.ensimag.arm.ARMProgram;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -77,14 +79,23 @@ public class DecacCompiler {
      * fr.ensimag.ima.pseudocode.IMAProgram#add(fr.ensimag.ima.pseudocode.AbstractLine)
      */
     public void add(AbstractLine line) {
-        program.add(line);
+        // adapting all the methods to work for both IMA and ARM
+        if (compilerOptions.getArmTarget()) {
+            armProgram.add(line);
+        } else {
+            imaProgram.add(line);
+        }       
     }
 
     /**
      * @see fr.ensimag.ima.pseudocode.IMAProgram#addComment(java.lang.String)
      */
     public void addComment(String comment) {
-        program.addComment(comment);
+        if (compilerOptions.getArmTarget()) {
+            armProgram.addComment(comment);
+        } else {
+            imaProgram.addComment(comment);
+        }   
     }
 
     /**
@@ -92,7 +103,11 @@ public class DecacCompiler {
      * fr.ensimag.ima.pseudocode.IMAProgram#addLabel(fr.ensimag.ima.pseudocode.Label)
      */
     public void addLabel(Label label) {
-        program.addLabel(label);
+        if (compilerOptions.getArmTarget()) {
+            armProgram.addLabel(label);
+        } else {
+            imaProgram.addLabel(label);
+        }
     }
 
     /**
@@ -100,7 +115,11 @@ public class DecacCompiler {
      * fr.ensimag.ima.pseudocode.IMAProgram#addInstruction(fr.ensimag.ima.pseudocode.Instruction)
      */
     public void addInstruction(Instruction instruction) {
-        program.addInstruction(instruction);
+        if (compilerOptions.getArmTarget()) {
+            armProgram.addInstruction(instruction);
+        } else {
+            imaProgram.addInstruction(instruction);
+        }
     }
 
     /**
@@ -109,15 +128,23 @@ public class DecacCompiler {
      * java.lang.String)
      */
     public void addInstruction(Instruction instruction, String comment) {
-        program.addInstruction(instruction, comment);
+        if (compilerOptions.getArmTarget()) {
+            armProgram.addInstruction(instruction, comment);
+        } else {
+            imaProgram.addInstruction(instruction, comment);
+        }
     }
     
     /**
      * @see 
      * fr.ensimag.ima.pseudocode.IMAProgram#display()
      */
-    public String displayIMAProgram() {
-        return program.display();
+    public String displayProgram() {
+        if (compilerOptions.getArmTarget()) {
+            return armProgram.display();
+        } else {
+            return imaProgram.display();
+        }
     }
     
     private final CompilerOptions compilerOptions;
@@ -125,7 +152,9 @@ public class DecacCompiler {
     /**
      * The main program. Every instruction generated will eventually end up here.
      */
-    private final IMAProgram program = new IMAProgram();
+    private final IMAProgram imaProgram = new IMAProgram();
+    // added for ARM
+    private final ARMProgram armProgram = new ARMProgram();
  
 
     /** The global environment for types (and the symbolTable) */
@@ -241,7 +270,7 @@ public class DecacCompiler {
         addComment("start main program");
         prog.codeGenProgram(this);
         addComment("end main program");
-        LOG.debug("Generated assembly code:" + nl + program.display());
+        LOG.debug("Generated assembly code:" + nl + displayProgram());
         LOG.info("Output file assembly file is: " + destName);
 
         FileOutputStream fstream = null;
@@ -253,7 +282,8 @@ public class DecacCompiler {
 
         LOG.info("Writing assembler file ...");
 
-        program.display(new PrintStream(fstream));
+        PrintStream ps = new PrintStream(fstream);
+        ps.print(displayProgram());
         LOG.info("Compilation of " + sourceName + " successful.");
         return false;
     }
